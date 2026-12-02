@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "name": "shared-knowledge",
-  "version": "1.0.0.0",
+  "version": "1.1.0.0",
   "updated_at": "2026-11-27",
   "root": ".",
   "platforms": [
@@ -38,7 +38,7 @@
     "policy": "agent-maintained; user edits are version-control only",
     "after_edit": "python tools/verify.py --update",
     "invariants": [
-      "规则只在一处定义（各自定义文档）",
+      "规则只在一处定义（csharp/rules.md / csharp/boilerplate.md / discipline.md）",
       "规则 ID 发布后不重命名",
       "frontmatter 的 doc 键必须等于文件名",
       "根 AGENTS.md 的版本行必须等于本文件的 version",
@@ -52,12 +52,12 @@
     {
       "path": "INDEX.md",
       "kind": "index",
-      "sha256": "ad0cfa4bb180d22e71779bbb31d275b071682a9119ae8de54a79615ae20a025b"
+      "sha256": "c09bfc45c8f3857a799d6b6d172a0b7786398058b73e8c656a2b3e8cb085918d"
     },
     {
       "path": "self.md",
       "kind": "facts",
-      "sha256": "86d018a51cb322d73718f0dbd47827086c10fdda48ba755c5e7280490a9a0a38"
+      "sha256": "4901cd4f2e621e04ede21c3de60097fdb34cdba2593b7b09384814c1ecec06dd"
     },
     {
       "path": "lifecycle.md",
@@ -92,7 +92,7 @@
     {
       "path": "culture/language.md",
       "kind": "rules",
-      "sha256": "d02e28d8cc63856328984c2cc15975832af5af8e3d03d6985fca10c9ae67ebc6"
+      "sha256": "9edc12c8552c8507ab146d9bdf3797b646f189199d90b8b3a53715c81b6132a3"
     },
     {
       "path": "epistemics.md",
@@ -112,7 +112,7 @@
     {
       "path": "environment.md",
       "kind": "facts",
-      "sha256": "f0d84bc208d3b4d0ae12a340263464f92f8987a34ece534bbcc78b7f56841477"
+      "sha256": "cabbf71ba37308556f8b7e2ad1894336a67de0e5e3784368dfa31d8d2d60adad"
     },
     {
       "path": "discipline.md",
