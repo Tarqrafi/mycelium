@@ -26,6 +26,7 @@ ID：`shared-knowledge` · 版本与校验和见 `MANIFEST.json` · 维护者：
 | `environment.md` | 涉及路径、命令、提交、编辑器时 |
 | `epistemics.md` | 处理外部信息、来源冲突、置信度判定时 |
 | `discipline.md` | 遇到陌生格式、未知字段、私有协议时 |
+| `process.md` | 做项目 / 功能开发，需要按阶段推进时 |
 | `lifecycle.md` | 内容增删、执行前剪枝、冷热与老化时 |
 | `self.md` | 需要模型自身特征或能力边界时 |
 | `MANIFEST.json` | 需要版本或哈希校验时 |
@@ -33,6 +34,9 @@ ID：`shared-knowledge` · 版本与校验和见 `MANIFEST.json` · 维护者：
 | `bootstrap.json` | 增删接入块时 |
 | `tools/bootstrap.py` | 由入口 `AGENTS.md` 自动调用 |
 | `tools/test_bootstrap.py` | 改动 `bootstrap.py` 后跑一次 |
+| `tools/urgent.py` | 需要留一条紧急报告（时间戳文件）时 |
+| `tools/notify.py` | 需要提示用户（系统通知）时 |
+| `tools/session_usage.mjs` | 需要统计会话 token 消耗时 |
 | `tools/verify.py` | 修改本库后 |
 | `snippets/project-AGENTS.md` | 接入块正文（含 `@KB_ROOT@` 占位） |
 

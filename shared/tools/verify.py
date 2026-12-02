@@ -17,9 +17,9 @@ ROOT = Path(__file__).resolve().parent.parent
 MANIFEST_PATH = ROOT / "MANIFEST.json"
 
 # 规则 ID：定义 = 表格行首或以 "- `ID`" 开头的列表项；其余出现视为引用
-ID_PATTERN = re.compile(r"\b([CRTNXSEDPVLKGM]-\d{2})\b")
-DEF_TABLE = re.compile(r"^\|\s*`?([CRTNXSEDPVLKGM]-\d{2})`?\s*\|")
-DEF_BULLET = re.compile(r"^- `([CRTNXSEDPVLKGM]-\d{2})`")
+ID_PATTERN = re.compile(r"\b([CRTNXSEDPVLKGFM]-\d{2})\b")
+DEF_TABLE = re.compile(r"^\|\s*`?([CRTNXSEDPVLKGFM]-\d{2})`?\s*\|")
+DEF_BULLET = re.compile(r"^- `([CRTNXSEDPVLKGFM]-\d{2})`")
 
 # 硬编码绝对路径检测（跨机可移植性）
 HARDCODED_PATH = re.compile(r"[A-Za-z]:\\|/Users/|/home/")

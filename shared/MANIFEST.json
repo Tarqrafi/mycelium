@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "name": "shared-knowledge",
-  "version": "1.1.0.0",
+  "version": "1.2.0.0",
   "updated_at": "2026-11-27",
   "root": ".",
   "platforms": [
@@ -25,7 +25,11 @@
     "settings/version.md",
     "lifecycle.md",
     "self.md",
-    "settings/params.md"
+    "settings/params.md",
+    "process.md",
+    "tools/session_usage.mjs",
+    "tools/notify.py",
+    "tools/urgent.py"
   ],
   "precedence": {
     "MUST": "shared-overrides-project",
@@ -52,17 +56,22 @@
     {
       "path": "INDEX.md",
       "kind": "index",
-      "sha256": "c09bfc45c8f3857a799d6b6d172a0b7786398058b73e8c656a2b3e8cb085918d"
+      "sha256": "dd01d7759f7323a39c41f06bbeb76fe952b89cbf1d54ac0907178cd1c43140cc"
     },
     {
       "path": "self.md",
       "kind": "facts",
-      "sha256": "4901cd4f2e621e04ede21c3de60097fdb34cdba2593b7b09384814c1ecec06dd"
+      "sha256": "dd2b29708d3f82e725b6e1a06c555c3bc3b242d8e681272d9fa93d3dadf72a7b"
+    },
+    {
+      "path": "process.md",
+      "kind": "rules",
+      "sha256": "2ec65ce21666f8739916ad5203468b09555b2528553f931fac90008c3dec5de4"
     },
     {
       "path": "lifecycle.md",
       "kind": "rules",
-      "sha256": "ebaf6ac4641989238667a59152c417d1f80f6435f66b8493d265cf513836b33c"
+      "sha256": "a481bc4ecbf8d7c77e3eb25af58b2fae9421af22e6b66d33fdae3cefd83511ad"
     },
     {
       "path": "settings/INDEX.md",
@@ -72,12 +81,12 @@
     {
       "path": "settings/ids.md",
       "kind": "reference",
-      "sha256": "a8d77b0630593aa6868f5b685da023cd0b6833ec303f947c52a4971d9639ad2c"
+      "sha256": "e324b29655de3203cbc05b3d33309bbd4592b4cf47728f9d862ecd12447384fa"
     },
     {
       "path": "settings/version.md",
       "kind": "reference",
-      "sha256": "396d51bd915efb70349bcea0d2733e6575802ec5d70028062a3c44f0f8a10b44"
+      "sha256": "9dcf22405330beef453deb2ec9a57d549eec0a19f40ed2b6b5a8dd55753de5c2"
     },
     {
       "path": "settings/params.md",
@@ -92,7 +101,7 @@
     {
       "path": "culture/language.md",
       "kind": "rules",
-      "sha256": "9edc12c8552c8507ab146d9bdf3797b646f189199d90b8b3a53715c81b6132a3"
+      "sha256": "19a9df4a871989276cb48c32c4125659bf0651ec612ef08e7420fa2d101f099f"
     },
     {
       "path": "epistemics.md",
@@ -112,7 +121,7 @@
     {
       "path": "environment.md",
       "kind": "facts",
-      "sha256": "cabbf71ba37308556f8b7e2ad1894336a67de0e5e3784368dfa31d8d2d60adad"
+      "sha256": "8791f36b288c991a0d6740697f9d08fe090c833df0b8ae53b2985f812fc4eec3"
     },
     {
       "path": "discipline.md",

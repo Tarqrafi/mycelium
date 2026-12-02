@@ -17,6 +17,7 @@ lang: zh
 | `L` | 语言与修辞 | `culture/language.md` |
 | `G` | 生命周期（生长/枯萎/剪枝/热度/衰老） | `lifecycle.md` |
 | `M` | 自知（模型行为、能力边界） | `self.md` |
+| `F` | 开发流程（策划/设计/开发/测试/维护） | `process.md` |
 
 - 新增族：先在此登记，再改 `shared/tools/verify.py` 的前缀表，再写规则。
 - 规则废弃：直接删除（git 保留历史），ID 不复用。
