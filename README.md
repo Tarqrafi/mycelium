@@ -6,7 +6,7 @@
 
 - 入口：`AGENTS.md`（协议 + 指针）
 - 清单：`shared/INDEX.md`
-- 规则族：`E` 环境、`P` 设计、`K` 认知、`D` 调查、`G` 生命周期、`M` 自知、`C/N/X/S/R/T` C# 细则、`L` 语言
+- 规则族：`E` 环境、`P` 设计、`K` 认知、`D` 调查、`G` 生命周期、`M` 自知、`L` 语言
 - 工具：`shared/tools/verify.py`（一致性校验）、`bootstrap.py`（接入新工作区）
 
 ## 怎么用

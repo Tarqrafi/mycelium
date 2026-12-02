@@ -9,7 +9,7 @@ lang: zh
 
 **入口是仓库根的 `AGENTS.md`（协议与指针）；本文件是唯一的文档清单。** 按任务读对应条目，其余跳过。
 
-**族关系**：`E` 环境与协议 → `P` 设计原则 → `K` 认知判断 → `D` 调查纪律 → `G` 生命周期 → `M` 自知；`V` 版本控制、`L` 语言修辞、`C/N/X/S/R/T` 为 C# 细则；`settings/` 管 ID、版本与文档类型；`decisions/` 存决策。
+**族关系**：`E` 环境与协议 → `P` 设计原则 → `K` 认知判断 → `D` 调查纪律 → `G` 生命周期 → `M` 自知；`V` 版本控制、`L` 语言修辞、`settings/` 管 ID、版本与文档类型；`decisions/` 存决策。
 
 本文件只在两件事上读：接入新工作区、修改本库。
 
@@ -19,9 +19,6 @@ ID：`shared-knowledge` · 版本与校验和见 `MANIFEST.json` · 维护者：
 
 | 文件 | 何时读 |
 | --- | --- |
-| `csharp/INDEX.md` | C# 任务的子索引（入口指向这里） |
-| `csharp/rules.md` | 每个 C# 任务（必读） |
-| `csharp/boilerplate.md` | 每个 C# 任务（必读） |
 | `principles.md` | 设计、实现、评审方案时（单一源头、奥卡姆、逻辑轨迹等） |
 | `vcs.md` | 涉及提交、分支、贮藏时（程序工程） |
 | `culture/INDEX.md` | 文化分类子索引（`culture/language.md`：用语、修辞、表达） |

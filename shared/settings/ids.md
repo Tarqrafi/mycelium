@@ -9,12 +9,6 @@ lang: zh
 
 | 前缀 | 含义 | 定义处 |
 | --- | --- | --- |
-| `R` | 依赖 | `csharp/rules.md` |
-| `N` | 命名（含魔术值） | `csharp/rules.md` |
-| `X` | 撞车裁决 | `csharp/rules.md` |
-| `S` | 语法 | `csharp/rules.md` |
-| `C` | 注释 | `csharp/rules.md` |
-| `T` | 样板 | `csharp/boilerplate.md` |
 | `E` | 环境事实 | `environment.md` |
 | `D` | 调查纪律 | `discipline.md` |
 | `P` | 设计原则（程序） | `principles.md` |
