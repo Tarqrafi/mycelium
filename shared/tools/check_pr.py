@@ -9,7 +9,7 @@ import sys
 
 ALLOWED_EXT = {".md", ".json", ".py", ".yml", ".yaml", ".txt", ".gitignore"}
 ALLOWED_NAMES = {"LICENSE", "NOTICE", "CODEOWNERS", ".gitignore"}
-ALLOWED_TOP = {"AGENTS.md", "README.md", "LICENSE", "shared", ".github", ".gitee", ".gitignore"}
+ALLOWED_TOP = {"AGENTS.md", "README.md", "LICENSE", "GOVERNANCE.md", "shared", ".github", ".gitee", ".gitignore"}
 
 
 def main():
