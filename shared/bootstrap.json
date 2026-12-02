@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "comment": "接入块定义。新增一类「预设信息」只需：写一个 source 文件 + 在这里加一条 block；不要改 bootstrap.py。",
+  "blocks": [
+    {
+      "id": "shared-entry",
+      "source": "snippets/project-AGENTS.md",
+      "target": "AGENTS.md",
+      "position": "top"
+    }
+  ]
+}

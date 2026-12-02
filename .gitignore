@@ -1,0 +1,7 @@
+# 本机数据（不进入公开种子）
+/local/
+/tmp/
+/inbox/
+/lab/
+.DS_Store
+__pycache__/
