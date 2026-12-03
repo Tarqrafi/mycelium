@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "name": "shared-knowledge",
-  "version": "1.2.1.0",
+  "version": "1.2.2.0",
   "updated_at": "2026-11-27",
   "root": ".",
   "platforms": [
@@ -29,7 +29,10 @@
     "process.md",
     "tools/session_usage.mjs",
     "tools/notify.py",
-    "tools/urgent.py"
+    "tools/urgent.py",
+    "tools/session_digest.mjs",
+    "tools/prefer.py",
+    "tools/tidy.py"
   ],
   "precedence": {
     "MUST": "shared-overrides-project",
@@ -56,12 +59,12 @@
     {
       "path": "INDEX.md",
       "kind": "index",
-      "sha256": "752598db2f51456919fcb04d6ac38bfff7907dcc181717da7cf6428276ebf907"
+      "sha256": "27593233b089698b8f9828f7ff562d9e8ce50dc5f2a30e4c6b1560cb30d31cde"
     },
     {
       "path": "self.md",
       "kind": "facts",
-      "sha256": "1c2904e702440b3ef91324a3bafa66c5a1f016569641bdd10fd15c3fc1652e13"
+      "sha256": "c00c91c81d455e68196ffada003463ad65a80149b4be2b24250869a82fc07b88"
     },
     {
       "path": "process.md",
@@ -71,7 +74,7 @@
     {
       "path": "lifecycle.md",
       "kind": "rules",
-      "sha256": "a481bc4ecbf8d7c77e3eb25af58b2fae9421af22e6b66d33fdae3cefd83511ad"
+      "sha256": "c5025a681c018e7c40d1a1283ea0788aae0c7dd9487d23a44218dae1b715ce50"
     },
     {
       "path": "settings/INDEX.md",
@@ -127,6 +130,11 @@
       "path": "discipline.md",
       "kind": "rules",
       "sha256": "c57a6f36cdff7a2bac2b3e32348f6456d0c329905d0348376f4515a1c734b639"
+    },
+    {
+      "path": "snippets/project-AGENTS.md",
+      "kind": "template",
+      "sha256": "365189aee89ddcf740730468d6d87147458dac65873e257eb509b2b000eb3896"
     }
   ]
 }

@@ -36,6 +36,7 @@ ID：`shared-knowledge` · 版本与校验和见 `MANIFEST.json` · 维护者：
 | `tools/test_bootstrap.py` | 改动 `bootstrap.py` 后跑一次 |
 | `tools/urgent.py` | 需要留一条紧急报告（时间戳文件）时 |
 | `tools/notify.py` | 需要提示用户（系统通知）时 |
+| `tools/tidy.py` | 知识整理时做机械检查（缺漏/冲突/不明/孤立） |
 | `tools/prefer.py` | 记录 / 查看喜恶分（决策前） |
 | `tools/session_digest.mjs` | 总结前需要会话素材（工具/文件/提交/话题）时 |
 | `tools/session_usage.mjs` | 需要统计会话 token 消耗时 |
