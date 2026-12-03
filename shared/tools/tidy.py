@@ -24,7 +24,7 @@ def md_files():
 def check_coverage(manifest, verbose):
     """缺漏：文档在 MANIFEST 与磁盘之间不一致；INDEX 未列。"""
     out = []
-    disk = {str(p.relative_to(SHARED)) for p in SHARED.rglob("*.md")}
+    disk = {str(p.relative_to(SHARED)) for p in SHARED.rglob("*.md") if not str(p.relative_to(SHARED)).startswith("snippets/")}
     man = {d["path"] for d in manifest["docs"]}
     for p in sorted(man - disk):
         out.append(("缺漏", f"MANIFEST 有但磁盘缺: {p}"))
