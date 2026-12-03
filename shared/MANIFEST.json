@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "name": "shared-knowledge",
-  "version": "1.2.0.0",
+  "version": "1.2.1.0",
   "updated_at": "2026-11-27",
   "root": ".",
   "platforms": [
@@ -56,12 +56,12 @@
     {
       "path": "INDEX.md",
       "kind": "index",
-      "sha256": "dd01d7759f7323a39c41f06bbeb76fe952b89cbf1d54ac0907178cd1c43140cc"
+      "sha256": "752598db2f51456919fcb04d6ac38bfff7907dcc181717da7cf6428276ebf907"
     },
     {
       "path": "self.md",
       "kind": "facts",
-      "sha256": "dd2b29708d3f82e725b6e1a06c555c3bc3b242d8e681272d9fa93d3dadf72a7b"
+      "sha256": "1c2904e702440b3ef91324a3bafa66c5a1f016569641bdd10fd15c3fc1652e13"
     },
     {
       "path": "process.md",
@@ -121,7 +121,7 @@
     {
       "path": "environment.md",
       "kind": "facts",
-      "sha256": "8791f36b288c991a0d6740697f9d08fe090c833df0b8ae53b2985f812fc4eec3"
+      "sha256": "ef284c0d12174747710165a19ddb71ea3a85b13c7635f4bd0b9f854554f00997"
     },
     {
       "path": "discipline.md",
