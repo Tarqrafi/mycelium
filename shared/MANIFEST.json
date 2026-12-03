@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "name": "shared-knowledge",
-  "version": "1.2.2.0",
+  "version": "1.2.2.1",
   "updated_at": "2026-11-27",
   "root": ".",
   "platforms": [
@@ -74,7 +74,7 @@
     {
       "path": "lifecycle.md",
       "kind": "rules",
-      "sha256": "c5025a681c018e7c40d1a1283ea0788aae0c7dd9487d23a44218dae1b715ce50"
+      "sha256": "ec12e6ac7948f13c7c8c960c425103a51d6d119fe324c2e4c133b5f9c1879bfc"
     },
     {
       "path": "settings/INDEX.md",
@@ -130,11 +130,6 @@
       "path": "discipline.md",
       "kind": "rules",
       "sha256": "c57a6f36cdff7a2bac2b3e32348f6456d0c329905d0348376f4515a1c734b639"
-    },
-    {
-      "path": "snippets/project-AGENTS.md",
-      "kind": "template",
-      "sha256": "365189aee89ddcf740730468d6d87147458dac65873e257eb509b2b000eb3896"
     }
   ]
 }
