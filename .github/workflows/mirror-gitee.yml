@@ -21,6 +21,14 @@ jobs:
           else
             echo "skip=false" >> "$GITHUB_OUTPUT"
           fi
+      - name: cleanup stale branches
+        if: steps.guard.outputs.skip == 'false'
+        env:
+          TOKEN: ${{ secrets.GITEE_TOKEN }}
+          OWNER: ${{ secrets.GITEE_OWNER || 'Tarqrafi' }}
+        run: |
+          git remote add gitee "https://oauth2:${TOKEN}@gitee.com/${OWNER}/mycelium.git"
+          git push gitee :refs/heads/baseline 2>/dev/null || true
       - name: push to gitee
         if: steps.guard.outputs.skip == 'false'
         env:
