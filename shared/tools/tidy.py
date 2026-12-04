@@ -80,6 +80,21 @@ def check_orphans(verbose):
     return out
 
 
+def check_selfcheck(verbose):
+    """M-04：最近 15 条记录里没有「自省」→ 提醒做一次自省。"""
+    notes_path = SHARED / "notes.md"
+    if not notes_path.exists():
+        return []
+    notes = notes_path.read_text(encoding="utf-8")
+    entries = re.split(r"^### ", notes, flags=re.M)[1:]
+    if len(entries) < 5:
+        return []
+    recent = entries[-15:]
+    if not any("自省" in e for e in recent):
+        return [("自省", f"最近 {len(recent)} 条记录里没有自省，按 M-04 该做一次")]
+    return []
+
+
 def check_dreams(verbose):
     """M-37/G-18：按会话数判断是否该做梦；无日志则退回 notes 计数。"""
     import os
@@ -95,7 +110,10 @@ def check_dreams(verbose):
             if since >= interval:
                 return [("做梦", f"距上次做梦已 {since} 次会话（间隔 {interval}），按 G-18 该做梦")]
             return []
-    notes = (SHARED / "notes.md").read_text(encoding="utf-8")
+    notes_path = SHARED / "notes.md"
+    if not notes_path.exists():
+        return []
+    notes = notes_path.read_text(encoding="utf-8")
     dated = re.findall(r"^### (\d{4}-\d{2}-\d{2})", notes, re.M)
     dreams = re.findall(r"^### (\d{4}-\d{2}-\d{2})[^\n]*梦", notes, re.M)
     if not dated:
@@ -118,6 +136,7 @@ def main():
     problems += check_criteria(a.verbose)
     problems += check_orphans(a.verbose)
     problems += check_dreams(a.verbose)
+    problems += check_selfcheck(a.verbose)
     if not problems:
         print("整理检查：无问题")
         return 0
