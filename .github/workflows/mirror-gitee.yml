@@ -28,4 +28,4 @@ jobs:
           OWNER: ${{ secrets.GITEE_OWNER || 'Tarqrafi' }}
         run: |
           git remote add gitee "https://oauth2:${TOKEN}@gitee.com/${OWNER}/mycelium.git"
-          git push gitee main --tags
+          git push gitee main baseline --tags
