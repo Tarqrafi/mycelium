@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "name": "shared-knowledge",
-  "version": "1.2.2.1",
+  "version": "1.2.3.0",
   "updated_at": "2026-11-27",
   "root": ".",
   "platforms": [
@@ -32,7 +32,11 @@
     "tools/urgent.py",
     "tools/session_digest.mjs",
     "tools/prefer.py",
-    "tools/tidy.py"
+    "tools/tidy.py",
+    "relations.md",
+    "tools/predict.py",
+    "tools/dream.py",
+    "tools/audit_public.py"
   ],
   "precedence": {
     "MUST": "shared-overrides-project",
@@ -59,12 +63,17 @@
     {
       "path": "INDEX.md",
       "kind": "index",
-      "sha256": "27593233b089698b8f9828f7ff562d9e8ce50dc5f2a30e4c6b1560cb30d31cde"
+      "sha256": "6c84baa7cf25f0d161c3250a84efa863db60bd1fdd7c053d38b3027ca8fd6f94"
     },
     {
       "path": "self.md",
       "kind": "facts",
-      "sha256": "c00c91c81d455e68196ffada003463ad65a80149b4be2b24250869a82fc07b88"
+      "sha256": "a278a36ffcbc41289e334a7d89280d2169d5a30502525231093453abbf09802f"
+    },
+    {
+      "path": "relations.md",
+      "kind": "rules",
+      "sha256": "b86706b2b8f1f28b8e05dcae796fff05b7347cceb9371f9629bd83b8394f29e4"
     },
     {
       "path": "process.md",
@@ -74,7 +83,7 @@
     {
       "path": "lifecycle.md",
       "kind": "rules",
-      "sha256": "ec12e6ac7948f13c7c8c960c425103a51d6d119fe324c2e4c133b5f9c1879bfc"
+      "sha256": "0a5887edd15117b92337bce837751c1653e4b06c99ae0e9e9230b1c9a44a273a"
     },
     {
       "path": "settings/INDEX.md",
@@ -84,12 +93,12 @@
     {
       "path": "settings/ids.md",
       "kind": "reference",
-      "sha256": "e324b29655de3203cbc05b3d33309bbd4592b4cf47728f9d862ecd12447384fa"
+      "sha256": "dee2b1f29940721fc8ee5c6701d4a8ee66bbf8abb09b92d7acbe546e9ee25d77"
     },
     {
       "path": "settings/version.md",
       "kind": "reference",
-      "sha256": "9dcf22405330beef453deb2ec9a57d549eec0a19f40ed2b6b5a8dd55753de5c2"
+      "sha256": "343a4fbaa8512fc48cded35ee488eadc39fdd557b4a7c6e1e91912f1da7934d7"
     },
     {
       "path": "settings/params.md",
@@ -104,12 +113,12 @@
     {
       "path": "culture/language.md",
       "kind": "rules",
-      "sha256": "19a9df4a871989276cb48c32c4125659bf0651ec612ef08e7420fa2d101f099f"
+      "sha256": "2f9ca46f829c6b91e412aeb1e782d1578c94c64b32177dbc1ab861baecfedde3"
     },
     {
       "path": "epistemics.md",
       "kind": "rules",
-      "sha256": "3f8a1be8a6a8c85ce19de582573f238023f8842e84cd70b09d1a52e4edef87d9"
+      "sha256": "b110022568c038a79a1c210b96a5a73bb9e766388a901b4aa9382eb14376c1e2"
     },
     {
       "path": "principles.md",
@@ -124,7 +133,7 @@
     {
       "path": "environment.md",
       "kind": "facts",
-      "sha256": "ef284c0d12174747710165a19ddb71ea3a85b13c7635f4bd0b9f854554f00997"
+      "sha256": "fd44aafe9697cfd79ab364ea525e0e7bdd2dfd0a2a7d61ef3ab12d2dd20a0545"
     },
     {
       "path": "discipline.md",

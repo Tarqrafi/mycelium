@@ -26,6 +26,7 @@ ID：`shared-knowledge` · 版本与校验和见 `MANIFEST.json` · 维护者：
 | `environment.md` | 涉及路径、命令、提交、编辑器时 |
 | `epistemics.md` | 处理外部信息、来源冲突、置信度判定时 |
 | `discipline.md` | 遇到陌生格式、未知字段、私有协议时 |
+| `relations.md` | 需要构建或分析概念间关系时 |
 | `process.md` | 做项目 / 功能开发，需要按阶段推进时 |
 | `lifecycle.md` | 内容增删、执行前剪枝、冷热与老化时 |
 | `self.md` | 需要模型自身特征或能力边界时 |
@@ -37,6 +38,9 @@ ID：`shared-knowledge` · 版本与校验和见 `MANIFEST.json` · 维护者：
 | `tools/urgent.py` | 需要留一条紧急报告（时间戳文件）时 |
 | `tools/notify.py` | 需要提示用户（系统通知）时 |
 | `tools/tidy.py` | 知识整理时做机械检查（缺漏/冲突/不明/孤立） |
+| `tools/audit_public.py` | 拉取公库后做安全与逻辑审查 |
+| `tools/dream.py` | 记录做梦与调节间隔（3–6 次会话） |
+| `tools/predict.py` | 记录推测与命中结果（能力 = 可复现） |
 | `tools/prefer.py` | 记录 / 查看喜恶分（决策前） |
 | `tools/session_digest.mjs` | 总结前需要会话素材（工具/文件/提交/话题）时 |
 | `tools/session_usage.mjs` | 需要统计会话 token 消耗时 |

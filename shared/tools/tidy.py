@@ -80,6 +80,33 @@ def check_orphans(verbose):
     return out
 
 
+def check_dreams(verbose):
+    """M-37/G-18：按会话数判断是否该做梦；无日志则退回 notes 计数。"""
+    import os
+    log = ROOT / "local" / "dream-log.jsonl"
+    if log.exists():
+        rows = [json.loads(l) for l in log.read_text(encoding="utf-8").splitlines() if l.strip()]
+        if rows and "session_total" in rows[-1]:
+            slug = "--" + str(ROOT).lstrip(os.sep).replace(os.sep, "-") + "--"
+            d = Path.home() / ".dsh" / "sessions" / slug
+            total = sum(1 for x in d.iterdir() if x.is_dir() and x.name.startswith("session-")) if d.exists() else 0
+            since = total - int(rows[-1]["session_total"])
+            interval = int(rows[-1].get("interval", 3))
+            if since >= interval:
+                return [("做梦", f"距上次做梦已 {since} 次会话（间隔 {interval}），按 G-18 该做梦")]
+            return []
+    notes = (SHARED / "notes.md").read_text(encoding="utf-8")
+    dated = re.findall(r"^### (\d{4}-\d{2}-\d{2})", notes, re.M)
+    dreams = re.findall(r"^### (\d{4}-\d{2}-\d{2})[^\n]*梦", notes, re.M)
+    if not dated:
+        return []
+    last_dream = max(dreams) if dreams else None
+    recent = [d for d in dated if last_dream is None or d > last_dream]
+    if len(recent) >= 3:
+        return [("做梦", f"距上次做梦（{last_dream or '无'}）已有 {len(recent)} 条整理记录，按 M-37 该做梦")]
+    return []
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--verbose", action="store_true")
@@ -90,6 +117,7 @@ def main():
     problems += check_duplicates()
     problems += check_criteria(a.verbose)
     problems += check_orphans(a.verbose)
+    problems += check_dreams(a.verbose)
     if not problems:
         print("整理检查：无问题")
         return 0
