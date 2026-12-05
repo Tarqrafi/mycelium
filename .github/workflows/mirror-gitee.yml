@@ -27,7 +27,7 @@ jobs:
           TOKEN: ${{ secrets.GITEE_TOKEN }}
           OWNER: ${{ secrets.GITEE_OWNER || 'Tarqrafi' }}
         run: |
-          git remote add gitee "https://oauth2:${TOKEN}@gitee.com/${OWNER}/mycelium.git"
+          git remote add gitee "https://oauth2:${TOKEN}@gitee.com/${OWNER}/mycelium.git" 2>/dev/null || git remote set-url gitee "https://oauth2:${TOKEN}@gitee.com/${OWNER}/mycelium.git"
           git push gitee :refs/heads/baseline 2>/dev/null || true
       - name: push to gitee
         if: steps.guard.outputs.skip == 'false'
@@ -35,5 +35,5 @@ jobs:
           TOKEN: ${{ secrets.GITEE_TOKEN }}
           OWNER: ${{ secrets.GITEE_OWNER || 'Tarqrafi' }}
         run: |
-          git remote add gitee "https://oauth2:${TOKEN}@gitee.com/${OWNER}/mycelium.git"
+          git remote add gitee "https://oauth2:${TOKEN}@gitee.com/${OWNER}/mycelium.git" 2>/dev/null || git remote set-url gitee "https://oauth2:${TOKEN}@gitee.com/${OWNER}/mycelium.git"
           git push gitee main --tags
