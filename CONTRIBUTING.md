@@ -1,0 +1,64 @@
+# 贡献指南
+
+## 提交前
+
+1. **版本递增**：按 `shared/settings/version.md` 的四段规则改 `AGENTS.md` 与 `shared/MANIFEST.json`；
+2. **本地跑闸门**：
+
+   ```bash
+   python3 shared/tools/check_pr.py
+   python3 shared/tools/verify.py
+   python3 shared/tools/test_bootstrap.py
+   python3 shared/tools/scan_secrets.py
+   ```
+
+3. **不要提交**：个人数据、绝对路径、令牌、私库内容（`user.md`、`notes.md`、`decisions/`、`local/`）。
+
+## 提交信息
+
+格式：
+
+```
+type: 一句话说明改了什么
+
+为什么改；影响哪些规则 / 文件。
+```
+
+`type` 取值：
+
+| type | 用于 |
+| --- | --- |
+| `feat` | 新增规则 / 工具能力 |
+| `fix` | 修错、修冲突 |
+| `docs` | 文档措辞、补充说明 |
+| `refactor` | 结构调整，行为不变 |
+| `test` | 测试 |
+| `chore` | 杂项（版本号、模板） |
+
+禁止：纯编号、纯信息码、单字标题（`E-04`）。
+
+## 版本怎么加
+
+| 改动 | 段 |
+| --- | --- |
+| 新增 / 删除文档、子目录 | **模块** +1，其后归零 |
+| 规则增删、规则含义变化、工具行为变化 | **功能** +1，修改归零 |
+| 措辞、注释、格式 | **修改** +1 |
+| 混合提交 | 取最高一段 +1，其余归零 |
+
+详见 `shared/settings/version.md`。**公开库与私有库各自独立编号**，不复制对方版本。
+
+## PR 流程
+
+1. fork → 新建分支 → 提交；
+2. 开 PR，说明动机与影响；
+3. CI `gate` 通过（`check_pr` / `verify` / `test_bootstrap` / `scan_secrets`）；
+4. 维护者合并（squash）。
+
+分支保护：禁止直推、禁止强推、禁止删除；规则见 `GOVERNANCE.md`。
+
+## 隐私与安全
+
+- 不在 issue / PR / 提交里放个人数据或密钥；
+- 发现密钥或漏洞：走 `SECURITY.md` 的私密渠道，不要公开细节；
+- 提交前可用 `scan_secrets.py` 自检。
