@@ -15,6 +15,7 @@ lang: zh
 | `version.md` | 版本号规则（架构.模块.功能.修改） |
 | `checks.md` | 自检目录（检查窗口、阈值、实现） |
 | `publish-checks.md` | 公库发布前检查清单（私有，不发布） |
+| `format-conversion.md` | Markdown → 备忘录/表格的导出约定（私有） |
 
 - 同名文件在各自路径下承担**相同职责**：`INDEX.md` 一律是索引、`AGENTS.md` 一律是入口。
 

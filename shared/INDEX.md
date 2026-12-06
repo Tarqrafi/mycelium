@@ -25,6 +25,7 @@ ID：`shared-knowledge` · 版本与校验和见 `MANIFEST.json` · 维护者：
 | `settings/INDEX.md` | 维护工作区设置时（`settings/ids.md`、`settings/version.md`、`settings/checks.md`） |
 | `settings/checks.md` | 新增 / 检查机制时（检查窗口与阈值目录） |
 | `settings/publish-checks.md` | 发布公库前（隐私、代称、历史、验证清单） |
+| `settings/format-conversion.md` | 导出到备忘录/表格时（制表符表格约定） |
 | `environment.md` | 涉及路径、命令、提交、编辑器时 |
 | `epistemics.md` | 处理外部信息、来源冲突、置信度判定时 |
 | `discipline.md` | 遇到陌生格式、未知字段、私有协议时 |

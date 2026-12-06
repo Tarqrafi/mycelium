@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "name": "shared-knowledge",
-  "version": "1.5.0.9",
+  "version": "1.5.0.10",
   "updated_at": "2026-11-27",
   "root": ".",
   "platforms": [
@@ -63,7 +63,7 @@
     {
       "path": "INDEX.md",
       "kind": "index",
-      "sha256": "5cda72d4d19578c696547ab903fe5c4bd4aac1228aa02fdd87dbb876f5d055cd"
+      "sha256": "f4e319be5ec84c413ca69de2f014656fa3ca9e327ff92588859404059958912a"
     },
     {
       "path": "self.md",
@@ -83,12 +83,12 @@
     {
       "path": "lifecycle.md",
       "kind": "rules",
-      "sha256": "78e615fd4c253b05171ad8e0a89270d4a717eed2a6715a9d40610e857dc67aec"
+      "sha256": "4d4849561358753f610d096fff6dcf420c2c2fa540d1ee82a49456e036620e97"
     },
     {
       "path": "settings/INDEX.md",
       "kind": "index",
-      "sha256": "e155ebc1ce2e37a2f13ba18e413205354c84251830786220955525558096b7d8"
+      "sha256": "295e8ea4270e82080dc3d9e8dbeb3694e699836dc830c8d8eb70c483510c192b"
     },
     {
       "path": "settings/ids.md",
@@ -143,7 +143,7 @@
     {
       "path": "settings/checks.md",
       "kind": "reference",
-      "sha256": "9addaaef6bde4039b9ebf736fc06a42f3b61a976f12daf031075e259e9a6354f"
+      "sha256": "aae64a602a26891304f6adb4e15db8fc28676afec0043db19f0c9151f3bf3137"
     }
   ]
 }

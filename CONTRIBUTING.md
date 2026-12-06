@@ -150,6 +150,16 @@ git push origin main
 | 规则增删 / 含义变化 | 功能 +1 |
 | 措辞 / 格式 | 修改 +1 |
 
+### 什么时候发 Release
+
+只有**本质改变**才发 Release / 打 tag：
+
+- 自检或防御机制；
+- 更新 / 同步流程；
+- 仓库整体结构。
+
+普通内容增补（归档说明、翻译、单条规则补充）只递增版本号，不发 Release、不打 tag。
+
 ### 发布点
 
 1. `AGENTS.md` 版本 = `shared/MANIFEST.json` 的 `version`；
