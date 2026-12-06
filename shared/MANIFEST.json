@@ -139,6 +139,11 @@
       "path": "discipline.md",
       "kind": "rules",
       "sha256": "c57a6f36cdff7a2bac2b3e32348f6456d0c329905d0348376f4515a1c734b639"
+    },
+    {
+      "path": "settings/checks.md",
+      "kind": "reference",
+      "sha256": "9addaaef6bde4039b9ebf736fc06a42f3b61a976f12daf031075e259e9a6354f"
     }
   ]
 }
