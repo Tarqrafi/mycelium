@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "name": "shared-knowledge",
-  "version": "1.5.0.8",
+  "version": "1.5.0.9",
   "updated_at": "2026-11-27",
   "root": ".",
   "platforms": [
@@ -68,7 +68,7 @@
     {
       "path": "self.md",
       "kind": "facts",
-      "sha256": "74357a5bed617fc54f984bba77a1b9d6900bd35e07ef14c0f742d4431cea3f30"
+      "sha256": "af8b6c1061ccf0743b604582d7df199c2c15cafd50fe92a38979037159aaed1f"
     },
     {
       "path": "relations.md",
@@ -123,7 +123,7 @@
     {
       "path": "principles.md",
       "kind": "rules",
-      "sha256": "0dcbd4810fb9ce09e718070c9f1f03d28c9e2c76f1635b8918aff9dc36ea4217"
+      "sha256": "a5cdbc76c66aae74a5ecee581added4bb0e00a5cd8cc9e3cacf6379a5f682638"
     },
     {
       "path": "vcs.md",
@@ -133,7 +133,7 @@
     {
       "path": "environment.md",
       "kind": "facts",
-      "sha256": "42108c5a56d86dd6fda9091148ba334d005f5c8b9d8b51657c1d5bdf45db3ca1"
+      "sha256": "1e9c1e70694e97ceb81bc61f6ca09a80e8bd3cbee8111c503e4e22838a518c7a"
     },
     {
       "path": "discipline.md",
