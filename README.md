@@ -36,3 +36,7 @@
 ## 参与
 
 见 `CONTRIBUTING.md`；漏洞请走私密渠道，不要公开细节。
+
+## 镜像
+
+GitHub 为主库；push 到 `main` 后由 `mirror-gitee` 工作流同步到 Gitee。
