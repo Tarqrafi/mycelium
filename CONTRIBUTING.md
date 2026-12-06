@@ -48,6 +48,44 @@ type: 一句话说明改了什么
 
 详见 `shared/settings/version.md`。**公开库与私有库各自独立编号**，不复制对方版本。
 
+## 完整本地流程（自检清单）
+
+在 fork / 克隆里跑通：
+
+```bash
+# 1. 同步
+git fetch upstream && git checkout main && git merge upstream/main
+
+# 2. 改内容
+
+# 3. 版本递增（AGENTS.md 与 shared/MANIFEST.json）
+#    新增/删除文档 → 模块段；规则增删/含义变化 → 功能段；措辞 → 修改段
+
+# 4. 重算哈希并校验
+python3 shared/tools/verify.py --update
+python3 shared/tools/verify.py
+python3 shared/tools/check_pr.py
+python3 shared/tools/test_bootstrap.py
+python3 shared/tools/scan_secrets.py
+
+# 5. 提交
+git add -A
+git commit -m "docs: 说明改了什么、为什么"
+git push origin <branch>
+```
+
+然后在 GitHub 开 PR → `gate` → 维护者合并。
+
+### 角色边界
+
+| 动作 | 谁 |
+| --- | --- |
+| 改内容、跑自检、推分支 | 任何人（fork） |
+| 合并到上游 `main` | 有写权限者 / 维护者 |
+| 打 tag、发 Release | 维护者（发布点） |
+
+> 新增文档还要在 `MANIFEST.docs` 与 `INDEX.md` 登记；见 `shared/settings/INDEX.md`。
+
 ## 定位：公库以表意为主
 
 本库是**说明与意图**，不是强制脚本：
