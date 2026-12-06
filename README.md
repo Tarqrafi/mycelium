@@ -36,3 +36,15 @@
 ## 参与
 
 见 `CONTRIBUTING.md`；漏洞请走私密渠道，不要公开细节。
+
+## 疫苗接种说明
+
+本版本是首次拉取者的**参照版本**（“疫苗版本”）：
+
+| 层 | 提供什么 |
+| --- | --- |
+| 更新 | `CONTRIBUTING.md`、版本与 tag 规则 |
+| 自检 | `gate`、`settings/checks.md`、`scan_secrets.py` |
+| 防御 | 分支 / tag 规则、Secret Protection、PVR、Dependabot |
+
+目的：降低后续错误与有害信息混入的风险。它不是基线；基线另行说明。
