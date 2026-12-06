@@ -144,7 +144,6 @@ git push origin main
 3. 推送：`git push origin v<version>`；
 4. 确认远端：`git ls-remote --tags origin`；
 5. 建 Release（可后补，但 tag 必须先有）；
-6. Gitee 镜像应带同名 tag。
 
 公开库与私有库**各自独立编号**，不互相复制版本。
 

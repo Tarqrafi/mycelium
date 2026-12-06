@@ -24,7 +24,7 @@
 | 单文件大小 | ≤ 256 KB |
 | 仓库总量 | ≤ 5 MB |
 | 文件数 | ≤ 200 |
-| 允许的顶层路径 | `AGENTS.md README.md LICENSE GOVERNANCE.md shared/ .github/ .gitee/ .gitignore` |
+| 允许的顶层路径 | `AGENTS.md README.md LICENSE GOVERNANCE.md shared/ .github/ .gitignore` |
 | 规则一致性 | `verify.py` 必须通过 |
 | 接入工具 | `test_bootstrap.py` 必须通过 |
 
