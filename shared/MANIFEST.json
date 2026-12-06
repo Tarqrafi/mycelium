@@ -63,17 +63,17 @@
     {
       "path": "INDEX.md",
       "kind": "index",
-      "sha256": "6c84baa7cf25f0d161c3250a84efa863db60bd1fdd7c053d38b3027ca8fd6f94"
+      "sha256": "1ff71e514fc667bf74ddf6f778fe04665ebb4ece9b40c43741025db95b11b9f8"
     },
     {
       "path": "self.md",
       "kind": "facts",
-      "sha256": "a278a36ffcbc41289e334a7d89280d2169d5a30502525231093453abbf09802f"
+      "sha256": "74357a5bed617fc54f984bba77a1b9d6900bd35e07ef14c0f742d4431cea3f30"
     },
     {
       "path": "relations.md",
       "kind": "rules",
-      "sha256": "b86706b2b8f1f28b8e05dcae796fff05b7347cceb9371f9629bd83b8394f29e4"
+      "sha256": "0082c94aef558205ab978071063f5f97aac1d7663ec8a54c2a2bd1daebe47385"
     },
     {
       "path": "process.md",
@@ -83,12 +83,12 @@
     {
       "path": "lifecycle.md",
       "kind": "rules",
-      "sha256": "0a5887edd15117b92337bce837751c1653e4b06c99ae0e9e9230b1c9a44a273a"
+      "sha256": "78e615fd4c253b05171ad8e0a89270d4a717eed2a6715a9d40610e857dc67aec"
     },
     {
       "path": "settings/INDEX.md",
       "kind": "index",
-      "sha256": "42ec43505207242250bde450f4ff9454e2e9bd34b460e0904d9952101dc57a72"
+      "sha256": "66f278f07f5ecb87554658797cdb59db136cfa99cb588f5c42cbf257cb831757"
     },
     {
       "path": "settings/ids.md",
@@ -103,7 +103,7 @@
     {
       "path": "settings/params.md",
       "kind": "reference",
-      "sha256": "5f8a317720b763c23b1b4def3e385d482fcddf9b73c29db3693a8ca60fd56ee2"
+      "sha256": "1579b05041eb8d85c25c22ca1b082257c14fe8437b42156e2ce917758707a9fa"
     },
     {
       "path": "culture/INDEX.md",
@@ -113,12 +113,12 @@
     {
       "path": "culture/language.md",
       "kind": "rules",
-      "sha256": "2f9ca46f829c6b91e412aeb1e782d1578c94c64b32177dbc1ab861baecfedde3"
+      "sha256": "159d6deb7851e5eccd1e8b814fc0b85d8d65363aa5a7df6ac42c21735ab7c366"
     },
     {
       "path": "epistemics.md",
       "kind": "rules",
-      "sha256": "b110022568c038a79a1c210b96a5a73bb9e766388a901b4aa9382eb14376c1e2"
+      "sha256": "3df6a130d0ed3490ad73b0a549bdd3453deef630e6713555ad4707b1c180a620"
     },
     {
       "path": "principles.md",
@@ -133,7 +133,7 @@
     {
       "path": "environment.md",
       "kind": "facts",
-      "sha256": "fd44aafe9697cfd79ab364ea525e0e7bdd2dfd0a2a7d61ef3ab12d2dd20a0545"
+      "sha256": "9a68d411239ba59af8391eb6c8d1068bcc01251eeb2cbab9d5aa052cbda4ea8c"
     },
     {
       "path": "discipline.md",

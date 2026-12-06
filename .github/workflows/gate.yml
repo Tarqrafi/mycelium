@@ -19,3 +19,5 @@ jobs:
         run: python3 shared/tools/verify.py
       - name: bootstrap tests
         run: python3 shared/tools/test_bootstrap.py
+      - name: secret scan
+        run: python3 shared/tools/scan_secrets.py

@@ -9,6 +9,7 @@
 import argparse
 import json
 import os
+import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent.parent
@@ -26,6 +27,13 @@ def session_total() -> int:
     if not d.exists():
         return 0
     return sum(1 for p in d.iterdir() if p.is_dir() and p.name.startswith("session-"))
+
+
+def notes_count() -> int:
+    n = ROOT / "shared" / "notes.md"
+    if not n.exists():
+        return 0
+    return len(re.findall(r"^### ", n.read_text(encoding="utf-8"), re.M))
 
 
 def load():
@@ -62,15 +70,24 @@ def status(rows, total=None):
                           "since_last_dream": None, "due_in": MIN_TIMES}, ensure_ascii=False, indent=2))
         return
     last = rows[-1]
-    if "session_total" not in last:
-        since = None
-    else:
-        since = total - int(last["session_total"])
+    since_sessions = None if "session_total" not in last else total - int(last["session_total"])
+    current_notes = notes_count()
+    since_notes = None if "notes_count" not in last else current_notes - int(last["notes_count"])
     nxt = next_interval(rows)
+    # 会话目录被删时会出现负值：按 0 计，并标记（K-44 类：目标消失）
+    deleted = since_sessions is not None and since_sessions < 0
+    s0 = max(0, since_sessions) if since_sessions is not None else None
+    n0 = max(0, since_notes) if since_notes is not None else None
+    due_in = None
+    notes_need = nxt * 10
+    if s0 is not None and n0 is not None:
+        due_in = min(max(0, nxt - s0), max(0, notes_need - n0))
     print(json.dumps({
         "last_dream": last.get("date"), "harvest": last.get("harvest"),
-        "sessions_total": total, "since_last_dream": since,
-        "next_interval": nxt, "due_in": (None if since is None else max(0, nxt - since)), "records": len(rows),
+        "sessions_total": total, "since_last_dream_sessions": s0,
+        "notes_entries": current_notes, "since_last_dream_notes": n0,
+        "session_dirs_deleted": deleted,
+        "next_interval": nxt, "notes_threshold": notes_need, "due_in": due_in, "records": len(rows),
     }, ensure_ascii=False, indent=2))
 
 
@@ -91,7 +108,8 @@ def main():
         rows.append({
             "date": __import__("datetime").date.today().isoformat(),
             "harvest": harvest, "candidates": a.candidates, "note": a.note,
-            "session_total": session_total(), "interval": next_interval(rows),
+            "session_total": session_total(), "notes_count": notes_count(),
+            "interval": next_interval(rows),
         })
         save(rows)
         status(rows)

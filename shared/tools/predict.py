@@ -7,6 +7,7 @@
 """
 import argparse
 import datetime
+import uuid
 import json
 from pathlib import Path
 
@@ -61,7 +62,7 @@ def main():
     if not a.text:
         print("需要 --text 或 --stats 或 --resolve")
         raise SystemExit(2)
-    pid = datetime.datetime.now().strftime("%Y%m%d-%H%M%S")
+    pid = datetime.datetime.now().strftime("%Y%m%d-%H%M%S") + "-" + uuid.uuid4().hex[:4]
     rows.append({"id": pid, "time": datetime.datetime.now().isoformat(timespec="seconds"),
                  "text": a.text, "basis": a.basis or "", "context": a.context,
                  "outcome": None, "note": ""})

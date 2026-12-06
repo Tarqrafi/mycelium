@@ -80,6 +80,107 @@ def check_orphans(verbose):
     return out
 
 
+def check_stale(verbose):
+    """间歇机制：单次不触发可接受，连续过久无证据则提醒（K-48）。"""
+    import datetime, json as _json
+    out = []
+    # 预测：7 天无新增
+    pf = ROOT / "local" / "predictions.jsonl"
+    if pf.exists():
+        rows = [_json.loads(l) for l in pf.read_text(encoding="utf-8").splitlines() if l.strip()]
+        if rows:
+            last = datetime.date.fromisoformat(rows[-1]["time"][:10])
+            if (datetime.date.today() - last).days > 7:
+                out.append(("机制", f"预测已 {last} 起无新增（>7 天）"))
+    # 复盘：最近 30 条记录无「复盘」
+    notes = (SHARED / "notes.md").read_text(encoding="utf-8")
+    entries = re.split(r"^### ", notes, flags=re.M)[1:]
+    if len(entries) >= 10 and not any("复盘" in e for e in entries[-30:]):
+        out.append(("机制", "最近 30 条记录无复盘（M-49）"))
+    # 淘汰：最近 40 条记录无「淘汰 / 并入 / 删除」
+    if len(entries) >= 10 and not any(any(k in e for k in ("淘汰", "并入", "删除")) for e in entries[-40:]):
+        out.append(("机制", "最近 40 条记录无淘汰 / 合并（G-02）"))
+    return out
+
+
+def check_processes(verbose):
+    """过程自检：温习 / 生长 / 开花 等不稳定过程，超期无记录则提醒（G-25）。"""
+    import datetime, json as _json
+    f = ROOT / "local" / "processes.json"
+    if not f.exists():
+        return []
+    procs = _json.loads(f.read_text(encoding="utf-8"))
+    notes = (SHARED / "notes.md").read_text(encoding="utf-8")
+    entries = re.split(r"^### ", notes, flags=re.M)[1:]
+    out = []
+    today = datetime.date.today()
+    for p in procs:
+        last = None
+        for e in entries:
+            head = e.splitlines()[0] if e.splitlines() else ""
+            m = re.match(r"(\d{4}-\d{2}-\d{2})", head)
+            if not m:
+                continue
+            d = datetime.date.fromisoformat(m.group(1))
+            if any(k in e for k in p["keywords"]):
+                if last is None or d > last:
+                    last = d
+        if last is None:
+            out.append(("过程", f"{p['name']} 从无记录（{p['status']}）"))
+        elif (today - last).days > p["max_age_days"]:
+            out.append(("过程", f"{p['name']} 已 {last} 起未记录（>{p['max_age_days']} 天）"))
+    return out
+
+
+def check_health(verbose):
+    """基础健康：心跳新鲜度、快照新鲜度、关键空间存在（G-26）。"""
+    import datetime, json as _json
+    out = []
+    hb = ROOT / "local" / "heartbeat" / "state.json"
+    if not hb.exists():
+        out.append(("健康", "心跳状态文件缺失（local/heartbeat/state.json）"))
+    else:
+        d = _json.loads(hb.read_text(encoding="utf-8"))
+        last = d.get("last_run")
+        if last:
+            dt = datetime.date.fromisoformat(str(last)[:10])
+            if (datetime.date.today() - dt).days > 2:
+                out.append(("健康", f"心跳已 {dt} 起未运行（>2 天），可能 DSH 未开或任务失效"))
+    snaps = sorted((ROOT / "local" / "snapshots").glob("state-*.json"))
+    if not snaps:
+        out.append(("健康", "没有任何状态快照（local/snapshots/）"))
+    else:
+        dt = datetime.date.fromisoformat(snaps[-1].name[6:14])
+        if (datetime.date.today() - dt).days > 14:
+            out.append(("健康", f"最近快照 {dt}（>14 天），建议重新冻结"))
+    required = ["local/heartbeat/from-main.md", "local/dream-log.jsonl",
+                "local/predictions.jsonl", "local/mechanisms.jsonl",
+                "local/environment.md", "local/cache/README.md"]
+    for rel in required:
+        if not (ROOT / rel).exists():
+            out.append(("健康", f"关键空间缺失：{rel}"))
+    return out
+
+
+def check_probation(verbose):
+    """新机制试用期：到期或超过复核条数则提醒评估（G-25）。"""
+    import datetime, json as _json
+    f = ROOT / "local" / "mechanisms.jsonl"
+    if not f.exists():
+        return []
+    rows = [_json.loads(l) for l in f.read_text(encoding="utf-8").splitlines() if l.strip()]
+    notes = (SHARED / "notes.md").read_text(encoding="utf-8")
+    n_now = len(re.findall(r"^### ", notes, re.M))
+    out = []
+    for r in rows:
+        if r.get("status") != "probation":
+            continue
+        due = r.get("review_due")
+        if due and datetime.date.today() >= datetime.date.fromisoformat(due):
+            out.append(("机制", f"{r['id']} 试用到期（{due}），需评估保留 / 调整 / 淘汰"))
+    return out
+
+
 def check_selfcheck(verbose):
     """M-04：最近 15 条记录里没有「自省」→ 提醒做一次自省。"""
     notes_path = SHARED / "notes.md"
@@ -105,10 +206,13 @@ def check_dreams(verbose):
             slug = "--" + str(ROOT).lstrip(os.sep).replace(os.sep, "-") + "--"
             d = Path.home() / ".dsh" / "sessions" / slug
             total = sum(1 for x in d.iterdir() if x.is_dir() and x.name.startswith("session-")) if d.exists() else 0
-            since = total - int(rows[-1]["session_total"])
+            since_s = max(0, total - int(rows[-1]["session_total"]))
+            notes = (SHARED / "notes.md").read_text(encoding="utf-8")
+            n_now = len(re.findall(r"^### ", notes, re.M))
+            since_n = max(0, n_now - int(rows[-1].get("notes_count", n_now)))
             interval = int(rows[-1].get("interval", 3))
-            if since >= interval:
-                return [("做梦", f"距上次做梦已 {since} 次会话（间隔 {interval}），按 G-18 该做梦")]
+            if since_s >= interval or since_n >= interval * 10:
+                return [("做梦", f"距上次做梦：会话 {since_s} / 整理 {since_n}（间隔 {interval}），按 G-18 该做梦")]
             return []
     notes_path = SHARED / "notes.md"
     if not notes_path.exists():
@@ -137,17 +241,22 @@ def main():
     problems += check_orphans(a.verbose)
     problems += check_dreams(a.verbose)
     problems += check_selfcheck(a.verbose)
+    problems += check_probation(a.verbose)
+    problems += check_health(a.verbose)
+    problems += check_processes(a.verbose)
+    problems += check_stale(a.verbose)
     if not problems:
         print("整理检查：无问题")
         return 0
     groups = defaultdict(list)
     for kind, msg in problems:
         groups[kind].append(msg)
-    for kind in ("缺漏", "冲突", "不明", "孤立"):
-        if groups.get(kind):
-            print(f"## {kind}")
-            for msg in groups[kind]:
-                print("  -", msg)
+    order = ["缺漏", "冲突", "不明", "孤立", "做梦", "自省"]
+    kinds = [k for k in order if groups.get(k)] + [k for k in groups if k not in order]
+    for kind in kinds:
+        print(f"## {kind}")
+        for msg in groups[kind]:
+            print("  -", msg)
     print(f"\n合计 {len(problems)} 项")
     return 1
 

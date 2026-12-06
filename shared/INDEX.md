@@ -22,7 +22,8 @@ ID：`shared-knowledge` · 版本与校验和见 `MANIFEST.json` · 维护者：
 | `vcs.md` | 涉及提交、分支、贮藏时（程序工程） |
 | `culture/INDEX.md` | 文化分类子索引（`culture/language.md`：用语、修辞、表达） |
 | `settings/params.md` | 需要可调参数（重复读阈值、热度门槛）时 |
-| `settings/INDEX.md` | 维护工作区设置时（`settings/ids.md`、`settings/version.md`） |
+| `settings/INDEX.md` | 维护工作区设置时（`settings/ids.md`、`settings/version.md`、`settings/checks.md`） |
+| `settings/checks.md` | 新增 / 检查机制时（检查窗口与阈值目录） |
 | `environment.md` | 涉及路径、命令、提交、编辑器时 |
 | `epistemics.md` | 处理外部信息、来源冲突、置信度判定时 |
 | `discipline.md` | 遇到陌生格式、未知字段、私有协议时 |
@@ -39,6 +40,7 @@ ID：`shared-knowledge` · 版本与校验和见 `MANIFEST.json` · 维护者：
 | `tools/notify.py` | 需要提示用户（系统通知）时 |
 | `tools/tidy.py` | 知识整理时做机械检查（缺漏/冲突/不明/孤立） |
 | `tools/audit_public.py` | 拉取公库后做安全与逻辑审查 |
+| `tools/probgraph.py` | 概率图采样（重叠区间 / 灰度加权；概率不明确时用） |
 | `tools/dream.py` | 记录做梦与调节间隔（3–6 次会话） |
 | `tools/predict.py` | 记录推测与命中结果（能力 = 可复现） |
 | `tools/prefer.py` | 记录 / 查看喜恶分（决策前） |

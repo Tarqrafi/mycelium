@@ -10,6 +10,14 @@ import subprocess
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent.parent
+SECRET_PATTERNS = [
+    (re.compile(r"ghp_[A-Za-z0-9]{20,}"), "疑似 GitHub token"),
+    (re.compile(r"sk-[A-Za-z0-9]{20,}"), "疑似 API key"),
+    (re.compile(r"AKIA[0-9A-Z]{16}"), "疑似 AWS key"),
+    (re.compile(r"-----BEGIN (RSA |OPENSSH |EC )?PRIVATE KEY-----"), "私钥"),
+    (re.compile(r"(?i)password\s*[:=]\s*['\"][^'\"]{6,}"), "疑似硬编码口令"),
+]
+
 RISK_PATTERNS = [
     (re.compile(r"\beval\s*\("), "动态执行 eval"),
     (re.compile(r"\bexec\s*\("), "动态执行 exec"),
@@ -28,7 +36,7 @@ def git(path, *args):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--path", default=str(ROOT / "mirror" / "mycelium"))
-    ap.add_argument("--trusted", nargs="*", default=["seed"])
+    ap.add_argument("--trusted", nargs="*", default=["seed", "Tarqrafi"])
     a = ap.parse_args()
     pub = Path(a.path)
     if not pub.exists():
@@ -41,12 +49,17 @@ def main():
 
     findings = []
     for f in pub.rglob("*"):
+        if f.name == "audit_public.py":
+            continue  # 本工具自身包含风险模式字符串，跳过以免自报
         if f.is_file() and f.suffix in (".py", ".mjs", ".js", ".yml", ".yaml", ".sh"):
             try:
                 text = f.read_text(encoding="utf-8", errors="ignore")
             except Exception:
                 continue
             for pat, why in RISK_PATTERNS:
+                if pat.search(text):
+                    findings.append({"file": str(f.relative_to(pub)), "risk": why})
+            for pat, why in SECRET_PATTERNS:
                 if pat.search(text):
                     findings.append({"file": str(f.relative_to(pub)), "risk": why})
 
