@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "name": "shared-knowledge",
-  "version": "1.5.0.5",
+  "version": "1.5.0.6",
   "updated_at": "2026-11-27",
   "root": ".",
   "platforms": [
@@ -118,7 +118,7 @@
     {
       "path": "epistemics.md",
       "kind": "rules",
-      "sha256": "3d383ad5abab22b1e697f739e408c4c014e25b5387b4b6d1928451858a71a262"
+      "sha256": "b39c4d830707a73905628c637cbe8cd352cd9e721728d0e65dadf54ae0d8a10a"
     },
     {
       "path": "principles.md",
