@@ -22,7 +22,7 @@ DSH 自带两道护栏：文件沙箱（本会话为 workspace-write，越界写
 1. 会话开始：读 `shared/INDEX.md`（**唯一的文档清单**：文件、何时读），按任务选块，不需要的整块跳过。
 2. 需要 ID 族、版本号或文档类型定义：读 `shared/settings/INDEX.md`。
 
-版本 `1.5.0.4`。需要版本校验时读 `shared/MANIFEST.json`，比对 `docs[].sha256`。
+版本 `1.5.0.5`。需要版本校验时读 `shared/MANIFEST.json`，比对 `docs[].sha256`。
 
 ## 目录（根级分类；落盘前先定位置）
 

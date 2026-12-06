@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "name": "shared-knowledge",
-  "version": "1.5.0.4",
+  "version": "1.5.0.5",
   "updated_at": "2026-11-27",
   "root": ".",
   "platforms": [
@@ -118,7 +118,7 @@
     {
       "path": "epistemics.md",
       "kind": "rules",
-      "sha256": "c38104606552f5e840158ba626159ab0784f2847175e33a3f82a13877fdd20b0"
+      "sha256": "3d383ad5abab22b1e697f739e408c4c014e25b5387b4b6d1928451858a71a262"
     },
     {
       "path": "principles.md",
@@ -133,7 +133,7 @@
     {
       "path": "environment.md",
       "kind": "facts",
-      "sha256": "9a68d411239ba59af8391eb6c8d1068bcc01251eeb2cbab9d5aa052cbda4ea8c"
+      "sha256": "42108c5a56d86dd6fda9091148ba334d005f5c8b9d8b51657c1d5bdf45db3ca1"
     },
     {
       "path": "discipline.md",
