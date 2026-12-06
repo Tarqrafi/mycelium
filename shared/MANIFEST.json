@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "name": "shared-knowledge",
-  "version": "1.5.0.12",
+  "version": "1.5.0.13",
   "updated_at": "2026-11-27",
   "root": ".",
   "platforms": [
@@ -83,7 +83,7 @@
     {
       "path": "lifecycle.md",
       "kind": "rules",
-      "sha256": "23b8990e0a0fe8fd301ce88adc1f0d6934f228c64d9e28e8712d70e26a9c8418"
+      "sha256": "05aa4eeb816ca9d1cd171f62eb99dbd6b4980864271e26de5d8694e462cdf63b"
     },
     {
       "path": "settings/INDEX.md",
