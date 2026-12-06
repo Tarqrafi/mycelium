@@ -47,4 +47,4 @@
 | 自检 | `gate`、`settings/checks.md`、`scan_secrets.py` |
 | 防御 | 分支 / tag 规则、Secret Protection、PVR、Dependabot |
 
-目的：降低后续错误与有害信息混入的风险。它不是基线；基线另行说明。
+目的：降低后续错误与有害信息混入的风险。
