@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "name": "shared-knowledge",
-  "version": "1.4.0.0",
+  "version": "1.5.0.0",
   "updated_at": "2026-11-27",
   "root": ".",
   "platforms": [
@@ -63,7 +63,7 @@
     {
       "path": "INDEX.md",
       "kind": "index",
-      "sha256": "6590e04ec64ef23d88deb31a1fbf34442b66c8afe24d7b76676b66d0e4b7e5a3"
+      "sha256": "5cda72d4d19578c696547ab903fe5c4bd4aac1228aa02fdd87dbb876f5d055cd"
     },
     {
       "path": "self.md",
@@ -88,7 +88,7 @@
     {
       "path": "settings/INDEX.md",
       "kind": "index",
-      "sha256": "66f278f07f5ecb87554658797cdb59db136cfa99cb588f5c42cbf257cb831757"
+      "sha256": "e155ebc1ce2e37a2f13ba18e413205354c84251830786220955525558096b7d8"
     },
     {
       "path": "settings/ids.md",
@@ -113,7 +113,7 @@
     {
       "path": "culture/language.md",
       "kind": "rules",
-      "sha256": "159d6deb7851e5eccd1e8b814fc0b85d8d65363aa5a7df6ac42c21735ab7c366"
+      "sha256": "f252a0a2a7fd4122fdb27c1a533afe21521395a3d7a8311c1239cdb8a6cc941a"
     },
     {
       "path": "epistemics.md",
