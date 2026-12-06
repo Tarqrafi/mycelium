@@ -48,12 +48,40 @@ type: 一句话说明改了什么
 
 详见 `shared/settings/version.md`。**公开库与私有库各自独立编号**，不复制对方版本。
 
-## PR 流程
+## Fork + PR（默认路径，无需权限）
 
-1. fork → 新建分支 → 提交；
-2. 开 PR，说明动机与影响；
-3. CI `gate` 通过（`check_pr` / `verify` / `test_bootstrap` / `scan_secrets`）；
-4. 维护者合并（squash）。
+不需要成为协作者，也不需要我们的 key：
+
+```bash
+# 1. 在 GitHub 点 Fork（得到自己的副本）
+# 2. 克隆自己的 fork
+git clone git@github.com:<your-name>/mycelium.git
+cd mycelium
+
+# 3. 建分支、改、提交
+git checkout -b docs/fix-typo
+git add .
+git commit -m "docs: 修正某条规则措辞"
+git push origin docs/fix-typo
+```
+
+4. 在 GitHub 开 PR：`<your-name>:docs/fix-typo` → `Tarqrafi/mycelium:main`；
+5. CI `gate` 通过（`check_pr` / `verify` / `test_bootstrap` / `scan_secrets`）；
+6. 维护者看 diff、合并（squash）。
+
+## 同步上游（可选）
+
+```bash
+git remote add upstream https://github.com/Tarqrafi/mycelium.git
+git fetch upstream
+git checkout main
+git merge upstream/main
+git push origin main
+```
+
+## 维护者路径
+
+长期协作者可由维护者加为 Collaborator（Write）：可直接推 `contrib/*` 分支，但 `main` 仍受保护、仍走 PR。
 
 分支保护：禁止直推、禁止强推、禁止删除；规则见 `GOVERNANCE.md`。
 
