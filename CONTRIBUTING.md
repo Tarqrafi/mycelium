@@ -79,6 +79,29 @@ git merge upstream/main
 git push origin main
 ```
 
+## 版本与发布
+
+### 版本号
+
+四段：`架构.模块.功能.修改`，详见 `shared/settings/version.md`。
+
+| 改动 | 段 |
+| --- | --- |
+| 新增 / 删除文档 | 模块 +1 |
+| 规则增删 / 含义变化 | 功能 +1 |
+| 措辞 / 格式 | 修改 +1 |
+
+### 发布点
+
+1. `AGENTS.md` 版本 = `shared/MANIFEST.json` 的 `version`；
+2. 打 annotated tag：`git tag -a v<version> -m "..."`；
+3. 推送：`git push origin v<version>`；
+4. 确认远端：`git ls-remote --tags origin`；
+5. 建 Release（可后补，但 tag 必须先有）；
+6. Gitee 镜像应带同名 tag。
+
+公开库与私有库**各自独立编号**，不互相复制版本。
+
 ## 维护者路径
 
 长期协作者可由维护者加为 Collaborator（Write）：可直接推 `contrib/*` 分支，但 `main` 仍受保护、仍走 PR。
