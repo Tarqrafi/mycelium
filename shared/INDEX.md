@@ -18,7 +18,6 @@ ID：`shared-knowledge` · 版本与校验和见 `MANIFEST.json` · 维护者：
 
 | 文件 | 何时读 |
 | --- | --- |
-| `GENE.md` | **蒙版**：新对话的最小加载集（身份/语言/认知/工作方式/禁区） |
 | `principles.md` | 设计、实现、评审方案时（单一源头、奥卡姆、逻辑轨迹等） |
 | `vcs.md` | 涉及提交、分支、贮藏时（程序工程） |
 | `culture/INDEX.md` | 文化分类子索引（`culture/language.md`：用语、修辞、表达） |

@@ -4,7 +4,7 @@
     {
       "path": "INDEX.md",
       "kind": "index",
-      "sha256": "35d9412e7a78f02162688421d40dea996c394533395e11e3550acd6c324262c5"
+      "sha256": "7cbdac8f80685330da905c80d7a3a21152fadc6b792d93e9f3b36f1b93d05b06"
     },
     {
       "path": "self.md",
@@ -59,7 +59,7 @@
     {
       "path": "epistemics.md",
       "kind": "rules",
-      "sha256": "7ea7b68deab18ab5a78b70e57585de9b2adb94f2f6ed2a5f29a09a09581c524b"
+      "sha256": "f762b3654d91fb5e8417011afe4d96396c5ee3c1a189df533c9c3ebb1a57f689"
     },
     {
       "path": "principles.md",
@@ -85,11 +85,6 @@
       "path": "settings/checks.md",
       "kind": "reference",
       "sha256": "58f8556159427d9e83743d3e008e257595db71d7fd4665758d43efdeb66e6329"
-    },
-    {
-      "path": "GENE.md",
-      "kind": "reference",
-      "sha256": "10018e2311e14612dc3eb0cef0b5c32f5cd3749fd5722959b16226b5752041a5"
     }
   ]
 }
