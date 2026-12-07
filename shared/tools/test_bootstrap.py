@@ -37,7 +37,7 @@ def verify_rc(kb_dir):
 
 
 def main():
-    version = json.loads((KB / "MANIFEST.json").read_bytes().decode("utf-8-sig"))["version"]
+    version = (KB / "VERSION").read_text(encoding="utf-8").strip()
     base = Path(tempfile.mkdtemp(prefix="bootstrap_test_"))
 
     # T1 新建 + 幂等
@@ -45,7 +45,7 @@ def main():
     check("T1 返回 0", boot(t1) == 0)
     text = (t1 / "AGENTS.md").read_text(encoding="utf-8")
     check("T1 写入标记块", "<!-- BEGIN dsh-shared:shared-entry v" in text and "<!-- END dsh-shared:shared-entry -->" in text)
-    check("T1 版本来自 MANIFEST", version in text)
+    check("T1 版本来自 VERSION", version in text)
     first = (t1 / "AGENTS.md").read_bytes()
     check("T1 第二次幂等", boot(t1) == 0 and (t1 / "AGENTS.md").read_bytes() == first)
 

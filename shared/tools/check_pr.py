@@ -8,7 +8,7 @@ import os
 import sys
 
 ALLOWED_EXT = {".md", ".json", ".py", ".mjs", ".yml", ".yaml", ".txt", ".gitignore"}
-ALLOWED_NAMES = {"LICENSE", "NOTICE", "CODEOWNERS", ".gitignore"}
+ALLOWED_NAMES = {"LICENSE", "NOTICE", "CODEOWNERS", ".gitignore", "VERSION"}
 ALLOWED_TOP = {"AGENTS.md", "README.md", "LICENSE", "GOVERNANCE.md", "BASELINE.md", "SECURITY.md", "CONTRIBUTING.md", "README.en.md", "shared", ".github", ".gitignore"}
 
 

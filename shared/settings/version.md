@@ -27,7 +27,7 @@ lang: zh
 ## 3 表示与来源
 
 - 用**文本** `A.B.C.D`，不用二进制：可读、可 diff、脚本可校验；二进制没有额外收益。
-- 唯一来源是 `shared/MANIFEST.json` 的 `version`；根 `AGENTS.md` 的版本行必须与之一致（`verify.py` 校验）。
+- 唯一来源是 `shared/VERSION`（单行文件）；根 `AGENTS.md` **只放指针**（指向 VERSION），不再写版本行——`verify.py` 校验指针存在。
 
 ## 4 依据
 

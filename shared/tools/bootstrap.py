@@ -90,7 +90,7 @@ def main() -> int:
         return 0
 
     manifest = json.loads(read_text(MANIFEST))
-    version = manifest.get("version", "0")
+    version = read_text(KB / "VERSION").strip()
     token = manifest.get("path_token", "@KB_ROOT@")
     blocks = json.loads(read_text(BOOTSTRAP)).get("blocks", [])
     results = []

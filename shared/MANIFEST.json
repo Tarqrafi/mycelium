@@ -1,7 +1,6 @@
 {
   "schema": 1,
   "name": "shared-knowledge",
-  "version": "1.5.0.13",
   "updated_at": "2026-11-27",
   "root": ".",
   "platforms": [
@@ -63,12 +62,12 @@
     {
       "path": "INDEX.md",
       "kind": "index",
-      "sha256": "f4e319be5ec84c413ca69de2f014656fa3ca9e327ff92588859404059958912a"
+      "sha256": "9a638b927debd405f7a30da3fdd7c6beba3135ce26d4082efd539dcfc11e5386"
     },
     {
       "path": "self.md",
       "kind": "facts",
-      "sha256": "af8b6c1061ccf0743b604582d7df199c2c15cafd50fe92a38979037159aaed1f"
+      "sha256": "1da177201490fc200da12753322c5f60f4d1d034ba4e5b1a35b1fc0902907061"
     },
     {
       "path": "relations.md",
@@ -83,12 +82,12 @@
     {
       "path": "lifecycle.md",
       "kind": "rules",
-      "sha256": "05aa4eeb816ca9d1cd171f62eb99dbd6b4980864271e26de5d8694e462cdf63b"
+      "sha256": "c05c140e9b6bd678aa232409bb2607f81ee5f48e944745781070ef51547e459d"
     },
     {
       "path": "settings/INDEX.md",
       "kind": "index",
-      "sha256": "295e8ea4270e82080dc3d9e8dbeb3694e699836dc830c8d8eb70c483510c192b"
+      "sha256": "a29c992e7257afda70f6cb99758cca708fbef176d528c4189f7919840002eac4"
     },
     {
       "path": "settings/ids.md",
@@ -98,7 +97,7 @@
     {
       "path": "settings/version.md",
       "kind": "reference",
-      "sha256": "343a4fbaa8512fc48cded35ee488eadc39fdd557b4a7c6e1e91912f1da7934d7"
+      "sha256": "ef91ba33980fbe8079da26b0dc8d055db1b722bd4140feaf655b503311bb37ea"
     },
     {
       "path": "settings/params.md",
@@ -118,7 +117,7 @@
     {
       "path": "epistemics.md",
       "kind": "rules",
-      "sha256": "b39c4d830707a73905628c637cbe8cd352cd9e721728d0e65dadf54ae0d8a10a"
+      "sha256": "2e09f453855785672689bbe5fead435387e943c6140343d58c03b213eea996fb"
     },
     {
       "path": "principles.md",
@@ -143,7 +142,8 @@
     {
       "path": "settings/checks.md",
       "kind": "reference",
-      "sha256": "f5678727abf6313baeced0e31f0859ef2c522f21fb3dccb90fa7482021f401ae"
+      "sha256": "189174fa75b5dbf78e9b9c012fa7c5d3881002eecffe642d9db96da0705a9f45"
     }
-  ]
+  ],
+  "version_file": "VERSION"
 }

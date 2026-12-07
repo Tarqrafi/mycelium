@@ -6,6 +6,8 @@
 import argparse
 import json
 import re
+import subprocess
+import sys
 from collections import defaultdict
 from pathlib import Path
 
@@ -229,9 +231,23 @@ def check_dreams(verbose):
     return []
 
 
+def check_learning(verbose=False):
+    """可选：跑学习进程检查（G-33）。公库无该工具时跳过。"""
+    tool = ROOT / "shared" / "tools" / "learning_check.py"
+    if not tool.exists():
+        return []
+    r = subprocess.run([sys.executable, str(tool), "--strict"], capture_output=True, text=True)
+    if r.returncode != 0:
+        if verbose:
+            print(r.stdout.strip())
+        return [("学习", "学习进程有滞留；运行 shared/tools/learning_check.py 查看")]
+    return []
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--verbose", action="store_true")
+    ap.add_argument("--learning", action="store_true")
     a = ap.parse_args()
     m = load_manifest()
     problems = []
@@ -245,6 +261,8 @@ def main():
     problems += check_health(a.verbose)
     problems += check_processes(a.verbose)
     problems += check_stale(a.verbose)
+    if a.learning:
+        problems += check_learning(a.verbose)
     if not problems:
         print("整理检查：无问题")
         return 0

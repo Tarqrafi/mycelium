@@ -26,6 +26,7 @@ ID：`shared-knowledge` · 版本与校验和见 `MANIFEST.json` · 维护者：
 | `settings/checks.md` | 新增 / 检查机制时（检查窗口与阈值目录） |
 | `settings/publish-checks.md` | 发布公库前（隐私、代称、历史、验证清单） |
 | `settings/format-conversion.md` | 导出到备忘录/表格时（制表符表格约定） |
+| `settings/temp-lifecycle.md` | 清理临时区时（D0–D7 删除排序） |
 | `environment.md` | 涉及路径、命令、提交、编辑器时 |
 | `epistemics.md` | 处理外部信息、来源冲突、置信度判定时 |
 | `discipline.md` | 遇到陌生格式、未知字段、私有协议时 |
@@ -107,6 +108,6 @@ ID：`shared-knowledge` · 版本与校验和见 `MANIFEST.json` · 维护者：
 - 改完执行 `python tools/verify.py --update`（macOS：`python3`），再 `git diff` 复核。
 - 改动 `bootstrap.py` 后 MUST 跑 `python tools/test_bootstrap.py`（15 项回归，两机通用）。
 - 规则 ID 发布后不重命名——会话记录与审查意见会引用它。
-- 根 `AGENTS.md` 的版本行必须等于 `MANIFEST.version`（脚本校验）。
+- 根 `AGENTS.md` 必须指向 `shared/VERSION`；版本以 `VERSION` 为准（脚本校验）。
 - 文件内路径：优先相对工作区（如 `shared/...`），其次绝对路径；移动目录不影响功能时，选描述最准确的形式。模板里的路径用 `@KB_ROOT@`，由 bootstrap 注入（`environment.md` 的事实描述例外）。
 - 跨机同步用 git：两机各自 clone / pull；工具与注入块由各机自行生成，不跨机复制。

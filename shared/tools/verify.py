@@ -65,9 +65,10 @@ def main() -> int:
         print("校验失败：MANIFEST.json 不存在")
         return 1
     manifest = json.loads(read_text(MANIFEST_PATH))
-    version_text = str(manifest.get("version", ""))
+    version_path = ROOT / "VERSION"
+    version_text = version_path.read_text(encoding="utf-8").strip() if version_path.is_file() else ""
     if not re.fullmatch(r"\d+\.\d+\.\d+\.\d+", version_text):
-        problems.append(f"MANIFEST.version 不符合「架构.模块.功能.修改」四段数字格式：{version_text}")
+        problems.append(f"VERSION 不符合「架构.模块.功能.修改」四段数字格式：{version_text}")
     manifest_encoding = encoding_problems(MANIFEST_PATH, "MANIFEST.json")
     if not update:
         # --update 会按字节重写为 LF，旧行尾不算失败
@@ -134,9 +135,8 @@ def main() -> int:
         problems.append("缺跨工作区入口：根 AGENTS.md")
     else:
         entry_text = read_text(root_agents)
-        version = str(manifest.get("version", ""))
-        if version and version not in entry_text:
-            problems.append(f"根 AGENTS.md 的版本行与 MANIFEST.version 不一致（应为 {version}）")
+        if "shared/VERSION" not in entry_text:
+            problems.append("根 AGENTS.md 未指向 shared/VERSION（版本单一源）")
         for name in ("shared/INDEX.md", "shared/settings/INDEX.md"):
             if name not in entry_text:
                 problems.append(f"根 AGENTS.md 未指向 {name}")
