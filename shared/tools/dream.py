@@ -1,6 +1,6 @@
 """做梦记录与间隔调节（M-37 / G-18）。
 
-间隔以「次（会话）」计，范围 3–6 次：有收获缩短 1 次；连续两次无收获延长 1 次。
+间隔以「天」为主，约 1 天 1 次，范围 0.5–2 天：有收获缩短；连续两次无收获延长。轮数参考 30–60/天。
 会话总数取自 ~/.dsh/sessions/<workspace-slug>/ 的会话目录数。
 用法：
   python3 shared/tools/dream.py --record --harvest yes --candidates 3 --note "..."
@@ -14,7 +14,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent.parent
 LOG = ROOT / "local" / "dream-log.jsonl"
-MIN_TIMES, MAX_TIMES = 3, 6
+MIN_TIMES, MAX_TIMES = 1, 2
 
 
 def session_root() -> Path:
@@ -79,7 +79,7 @@ def status(rows, total=None):
     s0 = max(0, since_sessions) if since_sessions is not None else None
     n0 = max(0, since_notes) if since_notes is not None else None
     due_in = None
-    notes_need = nxt * 10
+    notes_need = 30
     if s0 is not None and n0 is not None:
         due_in = min(max(0, nxt - s0), max(0, notes_need - n0))
     print(json.dumps({

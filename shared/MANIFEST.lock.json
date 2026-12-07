@@ -4,12 +4,12 @@
     {
       "path": "INDEX.md",
       "kind": "index",
-      "sha256": "2e492bd452281149cafd0273bcd25e970cad2487b657cb2fa69737ac0f8c4a11"
+      "sha256": "35d9412e7a78f02162688421d40dea996c394533395e11e3550acd6c324262c5"
     },
     {
       "path": "self.md",
       "kind": "facts",
-      "sha256": "1da177201490fc200da12753322c5f60f4d1d034ba4e5b1a35b1fc0902907061"
+      "sha256": "602956066662a05f041ff33c37ff0eee3cf5afeb09f301942f5321839b73ba3e"
     },
     {
       "path": "relations.md",
@@ -24,7 +24,7 @@
     {
       "path": "lifecycle.md",
       "kind": "rules",
-      "sha256": "c05c140e9b6bd678aa232409bb2607f81ee5f48e944745781070ef51547e459d"
+      "sha256": "e390561153e18bf94f4ee6ca1585accebb82cdc6580afa90ae81842bef108044"
     },
     {
       "path": "settings/INDEX.md",
@@ -54,27 +54,27 @@
     {
       "path": "culture/language.md",
       "kind": "rules",
-      "sha256": "f252a0a2a7fd4122fdb27c1a533afe21521395a3d7a8311c1239cdb8a6cc941a"
+      "sha256": "9ab790fb28a5074a9c5e33066aa12f5c07c9a00697b16821744a396042b01534"
     },
     {
       "path": "epistemics.md",
       "kind": "rules",
-      "sha256": "f762b3654d91fb5e8417011afe4d96396c5ee3c1a189df533c9c3ebb1a57f689"
+      "sha256": "7ea7b68deab18ab5a78b70e57585de9b2adb94f2f6ed2a5f29a09a09581c524b"
     },
     {
       "path": "principles.md",
       "kind": "rules",
-      "sha256": "a5cdbc76c66aae74a5ecee581added4bb0e00a5cd8cc9e3cacf6379a5f682638"
+      "sha256": "18f07222656283e8c5ae8a592aedc96f4844bb2fcb62674230fbf1b46e724c8a"
     },
     {
       "path": "vcs.md",
       "kind": "rules",
-      "sha256": "7475cc0fbd7444eeb1beeb9faf2749b3886d0966ac9c6c843a5f4cc601694124"
+      "sha256": "f43f0ee313e7c7a5dc71adb725de89648ee236528950bb5c88719d4e818c0c3f"
     },
     {
       "path": "environment.md",
       "kind": "facts",
-      "sha256": "1e9c1e70694e97ceb81bc61f6ca09a80e8bd3cbee8111c503e4e22838a518c7a"
+      "sha256": "7b749104b59c6401ff7cd64a4917f3766c4bee6791d7bc8d2adaeea4437fec48"
     },
     {
       "path": "discipline.md",
@@ -84,7 +84,12 @@
     {
       "path": "settings/checks.md",
       "kind": "reference",
-      "sha256": "189174fa75b5dbf78e9b9c012fa7c5d3881002eecffe642d9db96da0705a9f45"
+      "sha256": "58f8556159427d9e83743d3e008e257595db71d7fd4665758d43efdeb66e6329"
+    },
+    {
+      "path": "GENE.md",
+      "kind": "reference",
+      "sha256": "10018e2311e14612dc3eb0cef0b5c32f5cd3749fd5722959b16226b5752041a5"
     }
   ]
 }

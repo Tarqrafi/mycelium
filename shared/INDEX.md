@@ -18,6 +18,7 @@ ID：`shared-knowledge` · 版本与校验和见 `MANIFEST.json` · 维护者：
 
 | 文件 | 何时读 |
 | --- | --- |
+| `GENE.md` | **蒙版**：新对话的最小加载集（身份/语言/认知/工作方式/禁区） |
 | `principles.md` | 设计、实现、评审方案时（单一源头、奥卡姆、逻辑轨迹等） |
 | `vcs.md` | 涉及提交、分支、贮藏时（程序工程） |
 | `culture/INDEX.md` | 文化分类子索引（`culture/language.md`：用语、修辞、表达） |
@@ -28,6 +29,7 @@ ID：`shared-knowledge` · 版本与校验和见 `MANIFEST.json` · 维护者：
 | `settings/format-conversion.md` | 导出到备忘录/表格时（制表符表格约定） |
 | `settings/temp-lifecycle.md` | 清理临时区时（D0–D7 删除排序） |
 | `settings/file-cadence.md` | 判断文件该高频还是低频时 |
+| `settings/turn-budget.md` | 给机制定轮数阈值时 |
 | `environment.md` | 涉及路径、命令、提交、编辑器时 |
 | `epistemics.md` | 处理外部信息、来源冲突、置信度判定时 |
 | `discipline.md` | 遇到陌生格式、未知字段、私有协议时 |
