@@ -16,7 +16,10 @@ SHARED = ROOT / "shared"
 
 
 def load_manifest():
-    return json.loads((SHARED / "MANIFEST.json").read_text(encoding="utf-8"))
+    m = json.loads((SHARED / "MANIFEST.json").read_text(encoding="utf-8"))
+    lock = json.loads((SHARED / "MANIFEST.lock.json").read_text(encoding="utf-8"))
+    m["docs"] = lock.get("docs", [])
+    return m
 
 
 def md_files():
@@ -74,7 +77,7 @@ def check_orphans(verbose):
     texts = {p: p.read_text(encoding="utf-8") for p in SHARED.rglob("*.md")}
     out = []
     for name in sorted(docs):
-        if name in ("INDEX.md", "MANIFEST.json"):
+        if name in ("INDEX.md", "MANIFEST.json", "MANIFEST.lock.json"):
             continue
         refs = [p.name for p, t in texts.items() if p.name != name and name in t]
         if not refs:

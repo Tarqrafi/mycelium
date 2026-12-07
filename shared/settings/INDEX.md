@@ -17,15 +17,16 @@ lang: zh
 | `publish-checks.md` | 公库发布前检查清单（私有，不发布） |
 | `format-conversion.md` | Markdown → 备忘录/表格的导出约定（私有） |
 | `temp-lifecycle.md` | 临时信息删除排序 D0–D7 与清理流程（私有） |
+| `file-cadence.md` | 高/中/低频文件分层与拆分候选（私有） |
 
 - 同名文件在各自路径下承担**相同职责**：`INDEX.md` 一律是索引、`AGENTS.md` 一律是入口。
 
-`MANIFEST.docs[].kind` 取值：`index`（索引）、`facts`（事实）、`rules`（规则）、`template`（样板）、`profile`（用户档案）、`notes`（笔记）、`reference`（参考/设置）。
+`MANIFEST.lock.json` 的 `docs[].kind` 取值：`index`（索引）、`facts`（事实）、`rules`（规则）、`template`（样板）、`profile`（用户档案）、`notes`（笔记）、`reference`（参考/设置）。
 
 ## 新增文档的步骤
 
 1. 写文件：frontmatter 的 `doc` 必须等于文件名（不含 `.md`）。
-2. `shared/MANIFEST.json` 的 `docs` 加一条：`path`、`kind`、`sha256`（先用 0 占位）。
+2. `shared/MANIFEST.lock.json` 的 `docs` 加一条：`path`、`kind`、`sha256`（先用 0 占位）。
 3. `shared/INDEX.md` 的表里加一行（校验要求路径出现在清单中）。
 4. 跑 `python3 shared/tools/verify.py --update`，再跑一次确认通过。
 5. 按 `version.md` 递增 `shared/VERSION`；根 `AGENTS.md` 不写版本行，只保留指针。

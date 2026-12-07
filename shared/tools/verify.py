@@ -15,6 +15,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 MANIFEST_PATH = ROOT / "MANIFEST.json"
+LOCK_PATH = ROOT / "MANIFEST.lock.json"
 
 # 规则 ID：定义 = 表格行首或以 "- `ID`" 开头的列表项；其余出现视为引用
 ID_PATTERN = re.compile(r"\b([CRTNXSEDPVLKGFMY]-\d{2})\b")
@@ -73,9 +74,10 @@ def main() -> int:
     if not update:
         # --update 会按字节重写为 LF，旧行尾不算失败
         problems.extend(manifest_encoding)
-    docs = manifest.get("docs", [])
+    lock = json.loads(read_text(LOCK_PATH)) if LOCK_PATH.is_file() else {"docs": []}
+    docs = lock.get("docs", [])
     if not docs:
-        problems.append("MANIFEST.docs 为空")
+        problems.append("MANIFEST.lock.json 的 docs 为空")
 
     definitions = {}
     citations = {}
@@ -188,9 +190,13 @@ def main() -> int:
 
     if update:
         # 按字节写入，避免 Windows 文本模式把 LF 变成 CRLF（E-07）
+        manifest.pop("docs", None)
         payload = (json.dumps(manifest, ensure_ascii=False, indent=2) + "\n").encode("utf-8")
         MANIFEST_PATH.write_bytes(payload)
-        print(f"已重算 sha256：{len(docs)} 个文档")
+        lock["schema"] = 1
+        lock["docs"] = docs
+        LOCK_PATH.write_bytes((json.dumps(lock, ensure_ascii=False, indent=2) + "\n").encode("utf-8"))
+        print(f"已重算 sha256：{len(docs)} 个文档（MANIFEST.lock.json）")
 
     print(f"规则定义 {len(definitions)} 个，引用 {len(citations)} 个，文档 {len(docs)} 个")
     if problems:

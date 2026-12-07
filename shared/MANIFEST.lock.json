@@ -1,0 +1,90 @@
+{
+  "schema": 1,
+  "docs": [
+    {
+      "path": "INDEX.md",
+      "kind": "index",
+      "sha256": "2e492bd452281149cafd0273bcd25e970cad2487b657cb2fa69737ac0f8c4a11"
+    },
+    {
+      "path": "self.md",
+      "kind": "facts",
+      "sha256": "1da177201490fc200da12753322c5f60f4d1d034ba4e5b1a35b1fc0902907061"
+    },
+    {
+      "path": "relations.md",
+      "kind": "rules",
+      "sha256": "0082c94aef558205ab978071063f5f97aac1d7663ec8a54c2a2bd1daebe47385"
+    },
+    {
+      "path": "process.md",
+      "kind": "rules",
+      "sha256": "2ec65ce21666f8739916ad5203468b09555b2528553f931fac90008c3dec5de4"
+    },
+    {
+      "path": "lifecycle.md",
+      "kind": "rules",
+      "sha256": "c05c140e9b6bd678aa232409bb2607f81ee5f48e944745781070ef51547e459d"
+    },
+    {
+      "path": "settings/INDEX.md",
+      "kind": "index",
+      "sha256": "da9f759fa78dc9fe243a9b7d876ecaccec8361445d5712c81e6fa341737e7333"
+    },
+    {
+      "path": "settings/ids.md",
+      "kind": "reference",
+      "sha256": "dee2b1f29940721fc8ee5c6701d4a8ee66bbf8abb09b92d7acbe546e9ee25d77"
+    },
+    {
+      "path": "settings/version.md",
+      "kind": "reference",
+      "sha256": "ef91ba33980fbe8079da26b0dc8d055db1b722bd4140feaf655b503311bb37ea"
+    },
+    {
+      "path": "settings/params.md",
+      "kind": "reference",
+      "sha256": "1579b05041eb8d85c25c22ca1b082257c14fe8437b42156e2ce917758707a9fa"
+    },
+    {
+      "path": "culture/INDEX.md",
+      "kind": "index",
+      "sha256": "a01e29763710d879fa6647191c4373954b22d80a186b1fdc3f75cc1de82ed49b"
+    },
+    {
+      "path": "culture/language.md",
+      "kind": "rules",
+      "sha256": "f252a0a2a7fd4122fdb27c1a533afe21521395a3d7a8311c1239cdb8a6cc941a"
+    },
+    {
+      "path": "epistemics.md",
+      "kind": "rules",
+      "sha256": "f762b3654d91fb5e8417011afe4d96396c5ee3c1a189df533c9c3ebb1a57f689"
+    },
+    {
+      "path": "principles.md",
+      "kind": "rules",
+      "sha256": "a5cdbc76c66aae74a5ecee581added4bb0e00a5cd8cc9e3cacf6379a5f682638"
+    },
+    {
+      "path": "vcs.md",
+      "kind": "rules",
+      "sha256": "7475cc0fbd7444eeb1beeb9faf2749b3886d0966ac9c6c843a5f4cc601694124"
+    },
+    {
+      "path": "environment.md",
+      "kind": "facts",
+      "sha256": "1e9c1e70694e97ceb81bc61f6ca09a80e8bd3cbee8111c503e4e22838a518c7a"
+    },
+    {
+      "path": "discipline.md",
+      "kind": "rules",
+      "sha256": "c57a6f36cdff7a2bac2b3e32348f6456d0c329905d0348376f4515a1c734b639"
+    },
+    {
+      "path": "settings/checks.md",
+      "kind": "reference",
+      "sha256": "189174fa75b5dbf78e9b9c012fa7c5d3881002eecffe642d9db96da0705a9f45"
+    }
+  ]
+}
