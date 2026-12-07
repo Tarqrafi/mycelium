@@ -14,6 +14,7 @@ lang: zh
 | `P` | 设计原则（程序） | `principles.md` |
 | `V` | 版本控制 | `vcs.md` |
 | `K` | 认知与置信 | `epistemics.md` |
+| `A` | 美学 / 视觉观感 | `culture/aesthetics.md` |
 | `L` | 语言与修辞 | `culture/language.md` |
 | `G` | 生命周期（生长/枯萎/剪枝/热度/衰老） | `lifecycle.md` |
 | `M` | 自知（模型行为、能力边界） | `self.md` |

@@ -36,7 +36,7 @@ def main():
             continue
         for pat, why in PATTERNS:
             if pat.search(text):
-                hits.append(f"{f.relative_to(root)}: {why}")
+                hits.append(f"{f.relative_to(root).as_posix()}: {why}")
     if hits:
         print("发现疑似密钥：")
         for h in hits:

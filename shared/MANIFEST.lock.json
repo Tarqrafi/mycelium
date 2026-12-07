@@ -4,12 +4,12 @@
     {
       "path": "INDEX.md",
       "kind": "index",
-      "sha256": "7cbdac8f80685330da905c80d7a3a21152fadc6b792d93e9f3b36f1b93d05b06"
+      "sha256": "0c0968d1b661f9d44ec3817469945a460706bfc3c6b672c99ba584674e1d0bf7"
     },
     {
       "path": "self.md",
       "kind": "facts",
-      "sha256": "602956066662a05f041ff33c37ff0eee3cf5afeb09f301942f5321839b73ba3e"
+      "sha256": "da79acef1d65ceb706b89728945944af245a435a90853eb8e490b3cb8bd71187"
     },
     {
       "path": "relations.md",
@@ -34,7 +34,7 @@
     {
       "path": "settings/ids.md",
       "kind": "reference",
-      "sha256": "dee2b1f29940721fc8ee5c6701d4a8ee66bbf8abb09b92d7acbe546e9ee25d77"
+      "sha256": "fdbab4ae0cbeb3164d32dd2001d7f02e5d0c4d09c13d73cc2e67c41be8e5a8b8"
     },
     {
       "path": "settings/version.md",
@@ -49,17 +49,17 @@
     {
       "path": "culture/INDEX.md",
       "kind": "index",
-      "sha256": "a01e29763710d879fa6647191c4373954b22d80a186b1fdc3f75cc1de82ed49b"
+      "sha256": "22919c24ac0788a0e43868d3283797993e44888f31507b317919079d09b47bd8"
     },
     {
       "path": "culture/language.md",
       "kind": "rules",
-      "sha256": "9ab790fb28a5074a9c5e33066aa12f5c07c9a00697b16821744a396042b01534"
+      "sha256": "6ac17f49131e35cf6aa6e5728cadffe50aef3abf6e8dc08b55866c5097d0630e"
     },
     {
       "path": "epistemics.md",
       "kind": "rules",
-      "sha256": "f762b3654d91fb5e8417011afe4d96396c5ee3c1a189df533c9c3ebb1a57f689"
+      "sha256": "0d52d48e3a37a7555870dca0bff786ccb7b3b2e50993fefb8e63d6e3c5e27f6f"
     },
     {
       "path": "principles.md",
@@ -74,7 +74,7 @@
     {
       "path": "environment.md",
       "kind": "facts",
-      "sha256": "7b749104b59c6401ff7cd64a4917f3766c4bee6791d7bc8d2adaeea4437fec48"
+      "sha256": "939482cc9d5f2db0ef7f251b3d9a7b0b454f17d7a5fb7d4b1a08561e01627c1c"
     },
     {
       "path": "discipline.md",
@@ -84,7 +84,22 @@
     {
       "path": "settings/checks.md",
       "kind": "reference",
-      "sha256": "58f8556159427d9e83743d3e008e257595db71d7fd4665758d43efdeb66e6329"
+      "sha256": "90baf208f0a761ef76a191c596c09dc86461164995d8e940068b18aebcb4d771"
+    },
+    {
+      "path": "settings/load-profiles.md",
+      "kind": "reference",
+      "sha256": "858931ac42233140c8d288b84b1ef42c935d16241f08ece372ca28fbd6f1f3f8"
+    },
+    {
+      "path": "settings/evolution-loop.md",
+      "kind": "reference",
+      "sha256": "33e37a0908c75aae2250bbd0f713441d54aefa7b71b84f1a0e9b3209ab075719"
+    },
+    {
+      "path": "settings/cross-machine-sync.md",
+      "kind": "reference",
+      "sha256": "e651406871b933e32e6deecde3c59ca04e228f45a637eb5b85ff2c8fd185e81b"
     }
   ]
 }

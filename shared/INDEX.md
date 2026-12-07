@@ -20,7 +20,7 @@ ID：`shared-knowledge` · 版本与校验和见 `MANIFEST.json` · 维护者：
 | --- | --- |
 | `principles.md` | 设计、实现、评审方案时（单一源头、奥卡姆、逻辑轨迹等） |
 | `vcs.md` | 涉及提交、分支、贮藏时（程序工程） |
-| `culture/INDEX.md` | 文化分类子索引（`culture/language.md`：用语、修辞、表达） |
+| `culture/INDEX.md` | 文化分类子索引（`culture/language.md`、`culture/aesthetics.md`） |
 | `settings/params.md` | 需要可调参数（重复读阈值、热度门槛）时 |
 | `settings/INDEX.md` | 维护工作区设置时（`settings/ids.md`、`settings/version.md`、`settings/checks.md`） |
 | `settings/checks.md` | 新增 / 检查机制时（检查窗口与阈值目录） |
@@ -29,6 +29,9 @@ ID：`shared-knowledge` · 版本与校验和见 `MANIFEST.json` · 维护者：
 | `settings/temp-lifecycle.md` | 清理临时区时（D0–D7 删除排序） |
 | `settings/file-cadence.md` | 判断文件该高频还是低频时 |
 | `settings/turn-budget.md` | 给机制定轮数阈值时 |
+| `settings/load-profiles.md` | 上下文紧张 / 简单只读时选加载档位 |
+| `settings/evolution-loop.md` | 启动 / 审查自我进化的一轮时 |
+| `settings/cross-machine-sync.md` | 在两台机器之间同步后验证时 |
 | `environment.md` | 涉及路径、命令、提交、编辑器时 |
 | `epistemics.md` | 处理外部信息、来源冲突、置信度判定时 |
 | `discipline.md` | 遇到陌生格式、未知字段、私有协议时 |

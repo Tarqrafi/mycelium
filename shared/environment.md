@@ -16,7 +16,7 @@ lang: zh
 | E-01 | 主机 A：macOS + Safari；DeepSeek 网页以「添加到程序坞」的独立 App 运行，关 Safari 不影响，长时间不活跃可能被服务端回收会话 | 长任务 MUST 分步落盘，不把关键状态只留在单次会话记忆里 |
 | E-02 | 主机 B：Windows 11 + Edge | 在 Windows 主机上：命令给 PowerShell 语法、路径用 `C:\...`、NEVER 假设 bash 或 `~`、`/tmp` |
 | E-03 | 主要开发工具：VS Code；本工作区不再维护 VS Code agent 文件（`.github/agents/` 已清空） | 若再生成这类文件，按根 `AGENTS.md` 的「目录」表落位：需共享 → `projects/<项目>/`，否则 `tmp/` |
-| E-04 | 版本管理：Git | **检查通过后 agent 自行 commit / push 并报告**（`verify` / `tidy` / 必要测试无问题）；用户不再需要手动“同步”。错误路线**回退而不过度删除**：优先新提交 revert，必要时 reset 到 tag；悬空提交保留（reflog），不主动 prune；分支 / 提交尽量不删，错路也是参考。commit message MUST 写清「改了什么、为什么」；NEVER 纯编号 / 单字标题。历史交给 git，不另建 CHANGELOG |
+| E-04 | 版本管理：Git | **检查通过后 agent 自行 commit / push 私库并报告**（`verify` / `tidy` / 必要测试无问题）；用户不再需要手动“同步”。**公库推送是外部副作用，先确认**（除非用户已明确授权本次发布）。错误路线**回退而不过度删除**：优先新提交 revert，必要时 reset 到 tag；悬空提交保留（reflog），不主动 prune；分支 / 提交尽量不删，错路也是参考。commit message MUST 写清「改了什么、为什么」；NEVER 纯编号 / 单字标题。历史交给 git，不另建 CHANGELOG |
 | E-05 | 本库在两台机器各有一份 git 工作副本，都在 DSH 默认工作区里：默认工作区 = `<本机 Documents>/deepseek-harness/default-workspace`（安装后由 DSH 按本机 Documents 位置生成），即 Windows `%USERPROFILE%\Documents\deepseek-harness\default-workspace\shared`、macOS `~/Documents/deepseek-harness/default-workspace/shared` | 文件内 NEVER 硬编码绝对路径：模板用 `@KB_ROOT@`，由 bootstrap 注入时替换为**本机**绝对路径；跨机 NEVER 复制注入块 |
 | E-06 | 用户平时只做版本管理，极少手改内容；内容维护由 agent 承担 | 手改后 MUST 跑 `verify.py --update`；规则只维护一份，禁止复制 |
 | E-07 | 文本编码：UTF-8 无 BOM、LF 换行 | 写入 MUST 保持；NEVER 引入 BOM 或 CRLF（bootstrap 仅在目标文件本身是 CRLF 时随其保留） |

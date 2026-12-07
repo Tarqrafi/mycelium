@@ -58,10 +58,10 @@ def main():
                 continue
             for pat, why in RISK_PATTERNS:
                 if pat.search(text):
-                    findings.append({"file": str(f.relative_to(pub)), "risk": why})
+                    findings.append({"file": f.relative_to(pub).as_posix(), "risk": why})
             for pat, why in SECRET_PATTERNS:
                 if pat.search(text):
-                    findings.append({"file": str(f.relative_to(pub)), "risk": why})
+                    findings.append({"file": f.relative_to(pub).as_posix(), "risk": why})
 
     result = {
         "path": str(pub),

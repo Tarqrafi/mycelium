@@ -18,7 +18,8 @@ MIN_TIMES, MAX_TIMES = 1, 2
 
 
 def session_root() -> Path:
-    slug = "--" + str(ROOT).lstrip(os.sep).replace(os.sep, "-") + "--"
+    # DSH 的会话目录名把盘符冒号去掉再按分隔符替换（Windows: C:\a\b → --C-a-b--）
+    slug = "--" + str(ROOT).replace(":", "").lstrip(os.sep).replace(os.sep, "-") + "--"
     return Path.home() / ".dsh" / "sessions" / slug
 
 

@@ -26,10 +26,15 @@ def md_files():
     return sorted(p for p in SHARED.rglob("*.md") if p.name != "INDEX.md" or p.parent == SHARED)
 
 
+def rel_posix(p: Path) -> str:
+    """清单与 INDEX 用 `/`；Windows 上 str(relative_to) 给 `\\`，必须统一（E-09）。"""
+    return p.relative_to(SHARED).as_posix()
+
+
 def check_coverage(manifest, verbose):
     """缺漏：文档在 MANIFEST 与磁盘之间不一致；INDEX 未列。"""
     out = []
-    disk = {str(p.relative_to(SHARED)) for p in SHARED.rglob("*.md") if not str(p.relative_to(SHARED)).startswith("snippets/")}
+    disk = {rel_posix(p) for p in SHARED.rglob("*.md") if not rel_posix(p).startswith("snippets/")}
     man = {d["path"] for d in manifest["docs"]}
     for p in sorted(man - disk):
         out.append(("缺漏", f"MANIFEST 有但磁盘缺: {p}"))
@@ -50,7 +55,7 @@ def check_duplicates():
         for line in p.read_text(encoding="utf-8").splitlines():
             m = pat.match(line)
             if m:
-                defs[m.group(1)].append(str(p.relative_to(SHARED)))
+                defs[m.group(1)].append(rel_posix(p))
     return [("冲突", f"{rid} 在 {sorted(set(fs))} 重复定义") for rid, fs in defs.items() if len(set(fs)) > 1]
 
 
@@ -155,8 +160,9 @@ def check_health(verbose):
     if not snaps:
         out.append(("健康", "没有任何状态快照（local/snapshots/）"))
     else:
-        dt = datetime.date.fromisoformat(snaps[-1].name[6:14])
-        if (datetime.date.today() - dt).days > 14:
+        m = re.match(r"state-(\d{4}-\d{2}-\d{2})", snaps[-1].name)
+        dt = datetime.date.fromisoformat(m.group(1)) if m else None
+        if dt and (datetime.date.today() - dt).days > 14:
             out.append(("健康", f"最近快照 {dt}（>14 天），建议重新冻结"))
     required = ["local/heartbeat/from-main.md", "local/dream-log.jsonl",
                 "local/predictions.jsonl", "local/mechanisms.jsonl",
@@ -202,35 +208,28 @@ def check_selfcheck(verbose):
 
 
 def check_dreams(verbose):
-    """M-37/G-18：按会话数判断是否该做梦；无日志则退回 notes 计数。"""
-    import os
+    """M-37/G-18：约一天一次；无日志则按 notes 条目数。"""
+    import datetime
     log = ROOT / "local" / "dream-log.jsonl"
     if log.exists():
         rows = [json.loads(l) for l in log.read_text(encoding="utf-8").splitlines() if l.strip()]
-        if rows and "session_total" in rows[-1]:
-            slug = "--" + str(ROOT).lstrip(os.sep).replace(os.sep, "-") + "--"
-            d = Path.home() / ".dsh" / "sessions" / slug
-            total = sum(1 for x in d.iterdir() if x.is_dir() and x.name.startswith("session-")) if d.exists() else 0
-            since_s = max(0, total - int(rows[-1]["session_total"]))
-            notes = (SHARED / "notes.md").read_text(encoding="utf-8")
-            n_now = len(re.findall(r"^### ", notes, re.M))
-            since_n = max(0, n_now - int(rows[-1].get("notes_count", n_now)))
-            interval = int(rows[-1].get("interval", 3))
-            if since_s >= interval or since_n >= interval * 10:
-                return [("做梦", f"距上次做梦：会话 {since_s} / 整理 {since_n}（间隔 {interval}），按 G-18 该做梦")]
-            return []
+        if rows:
+            last = rows[-1].get("date", "")
+            try:
+                last_d = datetime.date.fromisoformat(str(last)[:10])
+                days = (datetime.date.today() - last_d).days
+                if days >= 1:
+                    return [("做梦", f"距上次做梦 {days} 天（约 1 天 1 次，G-18）")]
+                return []
+            except Exception:
+                pass
     notes_path = SHARED / "notes.md"
     if not notes_path.exists():
         return []
     notes = notes_path.read_text(encoding="utf-8")
-    dated = re.findall(r"^### (\d{4}-\d{2}-\d{2})", notes, re.M)
-    dreams = re.findall(r"^### (\d{4}-\d{2}-\d{2})[^\n]*梦", notes, re.M)
-    if not dated:
-        return []
-    last_dream = max(dreams) if dreams else None
-    recent = [d for d in dated if last_dream is None or d > last_dream]
-    if len(recent) >= 3:
-        return [("做梦", f"距上次做梦（{last_dream or '无'}）已有 {len(recent)} 条整理记录，按 M-37 该做梦")]
+    n = len(re.findall(r"^### ", notes, re.M))
+    if n >= 30:
+        return [("做梦", f"笔记已 {n} 条，按 G-18 该做梦")]
     return []
 
 
