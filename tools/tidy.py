@@ -24,8 +24,10 @@ def load_manifest():
 
 def md_files():
     out = []
+    meta = {"AGENTS.md", "README.md", "README.en.md", "BASELINE.md",
+            "CONTRIBUTING.md", "GOVERNANCE.md", "SECURITY.md", "LICENSE"}
     for p in SHARED.glob("*.md"):
-        if p.name != "AGENTS.md":
+        if p.name not in meta:
             out.append(p)
     for d in ("settings", "culture", "decisions", "csharp", "snippets"):
         out += list((SHARED / d).rglob("*.md"))
@@ -155,7 +157,9 @@ def check_processes(verbose):
 
 
 def check_health(verbose):
-    """基础健康：心跳新鲜度、快照新鲜度、关键空间存在（G-26）。"""
+    """基础健康：心跳新鲜度、快照新鲜度、关键空间存在（G-26）。公库无 local/ 时跳过。"""
+    if not (ROOT / "local").exists():
+        return []
     import datetime, json as _json
     out = []
     hb = ROOT / "local" / "heartbeat" / "state.json"
