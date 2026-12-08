@@ -9,8 +9,8 @@ import datetime
 import json
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent.parent
-LOG = ROOT / "local" / "preferences.jsonl"
+ROOT = Path(__file__).resolve().parent.parent
+LOG = ROOT / "local" / "logs" / "prefer" / "preferences.jsonl"
 
 
 def show(n=20):

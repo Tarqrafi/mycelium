@@ -12,8 +12,8 @@ import os
 import re
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent.parent
-LOG = ROOT / "local" / "dream-log.jsonl"
+ROOT = Path(__file__).resolve().parent.parent
+LOG = ROOT / "local" / "logs" / "dream" / "log.jsonl"
 MIN_TIMES, MAX_TIMES = 1, 2
 
 
@@ -31,7 +31,7 @@ def session_total() -> int:
 
 
 def notes_count() -> int:
-    n = ROOT / "shared" / "notes.md"
+    n = ROOT / "notes.md"
     if not n.exists():
         return 0
     return len(re.findall(r"^### ", n.read_text(encoding="utf-8"), re.M))

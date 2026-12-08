@@ -48,7 +48,7 @@ lang: zh
 ## 状态
 
 - `local/evolution/state.json`：generation / open / backlog；
-- `local/evolution/log.jsonl`：每轮 start / close；
+- `local/logs/evolution/log.jsonl`：每轮 start / close；
 - 工具：`python3 tools/evolution.py --status|--start|--close`。
 
 ## 空负载测试（EVO-0001，2026-12-07）
@@ -57,7 +57,7 @@ lang: zh
 | --- | --- |
 | 启动 | 成功（generation 0，open=EVO-0001） |
 | 关闭 | 成功（generation 1，result=pass） |
-| 留痕 | `local/evolution/log.jsonl` 有 start / close |
+| 留痕 | `local/logs/evolution/log.jsonl` 有 start / close |
 | 校验 | verify / tidy 通过 |
 
 **发现的问题**：

@@ -11,8 +11,8 @@ import uuid
 import json
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent.parent
-LOG = ROOT / "local" / "predictions.jsonl"
+ROOT = Path(__file__).resolve().parent.parent
+LOG = ROOT / "local" / "logs" / "predict" / "predictions.jsonl"
 
 
 def load():

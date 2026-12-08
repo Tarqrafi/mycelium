@@ -21,3 +21,14 @@ lang: zh
 | `branch_prob_initial` | 1（初始参考） | 首轮分杈概率；可调 |
 | `branch_prob_decay` | 1/6（初始参考） | 后续轮分杈概率；范围 1/3–1/12 也是参考，可按 `M-48` 演变 |
 
+## 自动调整与上下界
+
+| 参数 | 当前 | 下界 | 上界 |
+| --- | --- | --- | --- |
+| `repeat_read_warn` | 3 | 1 | 10 |
+| `repeat_read_act` | 6 | 2 | 20 |
+| `heat_doc_threshold` | 50 | 10 | 200 |
+
+- 自优化可在界内自动调整，须有指标依据并记录（`local/logs/params/history.jsonl`）；
+- 越界 → 先确认，不静默改；
+- 每次调整记：旧值、新值、依据、时间。

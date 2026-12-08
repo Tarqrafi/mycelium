@@ -15,7 +15,7 @@ lang: zh
 | --- | --- | --- | --- |
 | **minimal** | 简单问答、低风险、只读 | `AGENTS.md`（执行前提 + 加载）、`user.md`、任务相关的单个文档 | 其余整块跳过 |
 | **standard**（默认） | 一般工作、代码、发布 | minimal + `environment.md`、`discipline.md`、`settings/checks.md`、任务文档 | 无关主题 |
-| **full** | 改 ``、结构重构、发布点 | `AGENTS.md` + `INDEX.md` 全选，按块读 | 不整库一次性读 |
+| **full** | 改根规则、结构重构、发布点 | `AGENTS.md` + `INDEX.md` 全选，按块读 | 不整库一次性读 |
 
 ## 规则
 

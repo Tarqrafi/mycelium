@@ -10,7 +10,7 @@ import re
 import sys
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent.parent  # 工作区根
+ROOT = Path(__file__).resolve().parent.parent  # 工作区根
 DEFAULT_DIR = ROOT / "local" / "heartbeat" / "urgent"
 
 
