@@ -2,14 +2,14 @@
 
 ## 提交前
 
-1. **版本递增**：按 `shared/settings/version.md` 的四段规则改 `AGENTS.md` 与 `shared/MANIFEST.json`；
+1. **版本递增**：按 `settings/version.md` 的四段规则改 `AGENTS.md` 与 `MANIFEST.json`；
 2. **本地跑闸门**：
 
    ```bash
-   python3 shared/tools/check_pr.py
-   python3 shared/tools/verify.py
-   python3 shared/tools/test_bootstrap.py
-   python3 shared/tools/scan_secrets.py
+   python3 tools/check_pr.py
+   python3 tools/verify.py
+   python3 tools/test_bootstrap.py
+   python3 tools/scan_secrets.py
    ```
 
 3. **不要提交**：个人数据、绝对路径、令牌、私库内容（`user.md`、`notes.md`、`decisions/`、`local/`）。
@@ -46,7 +46,7 @@ type: 一句话说明改了什么
 | 措辞、注释、格式 | **修改** +1 |
 | 混合提交 | 取最高一段 +1，其余归零 |
 
-详见 `shared/settings/version.md`。**公开库与私有库各自独立编号**，不复制对方版本。
+详见 `settings/version.md`。**公开库与私有库各自独立编号**，不复制对方版本。
 
 ## 完整本地流程（自检清单）
 
@@ -58,15 +58,15 @@ git fetch upstream && git checkout main && git merge upstream/main
 
 # 2. 改内容
 
-# 3. 版本递增（AGENTS.md 与 shared/MANIFEST.json）
+# 3. 版本递增（AGENTS.md 与 MANIFEST.json）
 #    新增/删除文档 → 模块段；规则增删/含义变化 → 功能段；措辞 → 修改段
 
 # 4. 重算哈希并校验
-python3 shared/tools/verify.py --update
-python3 shared/tools/verify.py
-python3 shared/tools/check_pr.py
-python3 shared/tools/test_bootstrap.py
-python3 shared/tools/scan_secrets.py
+python3 tools/verify.py --update
+python3 tools/verify.py
+python3 tools/check_pr.py
+python3 tools/test_bootstrap.py
+python3 tools/scan_secrets.py
 
 # 5. 提交
 git add -A
@@ -84,7 +84,7 @@ git push origin <branch>
 | 合并到上游 `main` | 有写权限者 / 维护者 |
 | 打 tag、发 Release | 维护者（发布点） |
 
-> 新增文档还要在 `MANIFEST.docs` 与 `INDEX.md` 登记；见 `shared/settings/INDEX.md`。
+> 新增文档还要在 `MANIFEST.docs` 与 `INDEX.md` 登记；见 `settings/INDEX.md`。
 
 ## 多拉少推
 
@@ -153,7 +153,7 @@ git push origin main
 
 ### 版本号
 
-四段：`架构.模块.功能.修改`，详见 `shared/settings/version.md`。
+四段：`架构.模块.功能.修改`，详见 `settings/version.md`。
 
 | 改动 | 段 |
 | --- | --- |
@@ -169,7 +169,7 @@ git push origin main
 
 ### 发布点
 
-1. `AGENTS.md` 版本 = `shared/MANIFEST.json` 的 `version`；
+1. `AGENTS.md` 版本 = `MANIFEST.json` 的 `version`；
 2. 打 annotated tag：`git tag -a v<version> -m "..."`；
 3. 推送：`git push origin v<version>`；
 4. 确认远端：`git ls-remote --tags origin`；

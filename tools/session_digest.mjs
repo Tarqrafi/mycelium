@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // 提取会话素材：轮次、工具使用、触碰的文件、提交、错误、用户话题。
-// 用法: node shared/tools/session_digest.mjs <session 目录|session.v4.jsonl.zstd>
+// 用法: node tools/session_digest.mjs <session 目录|session.v4.jsonl.zstd>
 import fs from "node:fs";
 import path from "node:path";
 import zlib from "node:zlib";

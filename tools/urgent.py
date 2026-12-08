@@ -1,8 +1,8 @@
 """写一条紧急报告到 local/heartbeat/urgent/，文件名用时间戳。
 
 用法：
-  python3 shared/tools/urgent.py --title "镜像不一致" --severity high --body "GitHub main=abc，Gitee=def"
-  echo "正文" | python3 shared/tools/urgent.py --title "校验失败"
+  python3 tools/urgent.py --title "镜像不一致" --severity high --body "GitHub main=abc，Gitee=def"
+  echo "正文" | python3 tools/urgent.py --title "校验失败"
 """
 import argparse
 import datetime

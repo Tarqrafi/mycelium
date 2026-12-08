@@ -16,7 +16,7 @@
 - 只允许 squash merge（垃圾历史不进主干）；
 - 不允许 force push。
 
-## 自动闸门（`shared/tools/check_pr.py`）
+## 自动闸门（`tools/check_pr.py`）
 
 | 规则 | 阈值 |
 | --- | --- |
@@ -24,7 +24,7 @@
 | 单文件大小 | ≤ 256 KB |
 | 仓库总量 | ≤ 5 MB |
 | 文件数 | ≤ 200 |
-| 允许的顶层路径 | `AGENTS.md README.md LICENSE GOVERNANCE.md shared/ .github/ .gitignore` |
+| 允许的顶层路径 | `AGENTS.md README.md LICENSE GOVERNANCE.md  .github/ .gitignore` |
 | 规则一致性 | `verify.py` 必须通过 |
 | 接入工具 | `test_bootstrap.py` 必须通过 |
 
@@ -49,7 +49,7 @@
 
 ## 版本与标签
 
-- 本库版本**独立**于任何私有库，按 `shared/settings/version.md` 的规则递增；
+- 本库版本**独立**于任何私有库，按 `settings/version.md` 的规则递增；
 - 版本以 git tag（如 `v1.1.0.0`）标记，tag 名与 `MANIFEST.version` 一致；
 - 引用其他库时注明「库名 + 版本」。
 

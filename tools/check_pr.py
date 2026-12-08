@@ -1,6 +1,6 @@
 """PR 闸门：无人工审核也能挡住大文件、二进制与越权改动。
 
-用法：python3 shared/tools/check_pr.py [--max-file 262144] [--max-total 5242880]
+用法：python3 tools/check_pr.py [--max-file 262144] [--max-total 5242880]
 退出码 0 通过；1 拒绝（原因逐条打印）。
 """
 import argparse
@@ -9,7 +9,7 @@ import sys
 
 ALLOWED_EXT = {".md", ".json", ".py", ".mjs", ".yml", ".yaml", ".txt", ".gitignore"}
 ALLOWED_NAMES = {"LICENSE", "NOTICE", "CODEOWNERS", ".gitignore", "VERSION"}
-ALLOWED_TOP = {"AGENTS.md", "README.md", "LICENSE", "GOVERNANCE.md", "BASELINE.md", "SECURITY.md", "CONTRIBUTING.md", "README.en.md", "shared", ".github", ".gitignore"}
+ALLOWED_TOP = {"AGENTS.md", "README.md", "LICENSE", "GOVERNANCE.md", "BASELINE.md", "SECURITY.md", "CONTRIBUTING.md", "README.en.md", "INDEX.md", "MANIFEST.json", "MANIFEST.lock.json", "VERSION", "bootstrap.json", "discipline.md", "environment.md", "epistemics.md", "lifecycle.md", "principles.md", "process.md", "relations.md", "self.md", "vcs.md", "tools", "settings", "culture", "snippets", ".github", ".gitignore"}
 
 
 def main():
@@ -17,7 +17,7 @@ def main():
     ap.add_argument("--max-file", type=int, default=256 * 1024)
     ap.add_argument("--max-total", type=int, default=5 * 1024 * 1024)
     args = ap.parse_args()
-    root = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+    root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
     problems = []
     total = 0
     count = 0

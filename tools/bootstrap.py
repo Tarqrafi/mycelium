@@ -18,7 +18,7 @@ import sys
 from pathlib import Path
 
 KB = Path(__file__).resolve().parent.parent
-DEFAULT_WORKSPACE = KB.parent
+DEFAULT_WORKSPACE = KB
 MANIFEST = KB / "MANIFEST.json"
 BOOTSTRAP = KB / "bootstrap.json"
 OPT_OUT = ".dsh-no-bootstrap"
@@ -106,7 +106,7 @@ def main() -> int:
         eol = "\r\n" if b"\r\n" in original_raw else "\n"
 
         # 占位符替换为本机绝对路径（KB.parent 用 pathlib，自动使用本机分隔符）
-        body = read_text(source).replace(token, str(KB.parent))
+        body = read_text(source).replace(token, str(KB))
         block_text = build_block(block["id"], version, body, eol)
         updated, action = splice(original, block_text, block["id"], block.get("position", "top"), eol)
         payload = updated.encode("utf-8")

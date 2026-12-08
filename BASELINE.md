@@ -4,7 +4,7 @@
 
 ## 它是什么
 
-- 一套完整的、可被 agent 读取并执行的规则库：协议（`AGENTS.md`）、清单（`shared/INDEX.md`）、规则族（E/P/K/D/G/M/F/Y/L）、工具（`shared/tools/`）；
+- 一套完整的、可被 agent 读取并执行的规则库：协议（`AGENTS.md`）、清单（`INDEX.md`）、规则族（E/P/K/D/G/M/F/Y/L）、工具（`tools/`）；
 - **能自查**：`verify.py`（结构 / 哈希 / 引用一致性）、`tidy.py`（缺漏 / 冲突 / 不明 / 孤立 / 做梦 / 自省提醒）、`check_pr.py`（类型 / 大小 / 路径闸门）；`.github/workflows/gate.yml` 在每次 PR 跑全部检查；
 - **有抗干扰设计**：分支保护（必须过 `gate`、禁强推、禁删分支）、`audit_public.py`（未知提交者与危险模式）、`E-21` / `K-21`（拉取后的安全与信任审查）。
 
@@ -22,7 +22,7 @@
 
 1. 克隆或下载本基线；
 2. 按 `GOVERNANCE.md` 的「使用方式」建立自己的私库，保持公私分离；
-3. 按 `shared/settings/version.md` 独立编号；
+3. 按 `settings/version.md` 独立编号；
 4. 需要回馈时提 PR；合并前会经过 `gate` 与维护者审查。
 
 ## 版本

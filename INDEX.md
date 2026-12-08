@@ -113,6 +113,6 @@ ID：`shared-knowledge` · 版本与校验和见 `MANIFEST.json` · 维护者：
 - 改完执行 `python tools/verify.py --update`（macOS：`python3`），再 `git diff` 复核。
 - 改动 `bootstrap.py` 后 MUST 跑 `python tools/test_bootstrap.py`（15 项回归，两机通用）。
 - 规则 ID 发布后不重命名——会话记录与审查意见会引用它。
-- 根 `AGENTS.md` 必须指向 `shared/VERSION`；版本以 `VERSION` 为准（脚本校验）。
-- 文件内路径：优先相对工作区（如 `shared/...`），其次绝对路径；移动目录不影响功能时，选描述最准确的形式。模板里的路径用 `@KB_ROOT@`，由 bootstrap 注入（`environment.md` 的事实描述例外）。
+- 根 `AGENTS.md` 必须指向 `VERSION`；版本以 `VERSION` 为准（脚本校验）。
+- 文件内路径：优先相对工作区（如 `...`），其次绝对路径；移动目录不影响功能时，选描述最准确的形式。模板里的路径用 `@KB_ROOT@`，由 bootstrap 注入（`environment.md` 的事实描述例外）。
 - 跨机同步用 git：两机各自 clone / pull；工具与注入块由各机自行生成，不跨机复制。

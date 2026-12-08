@@ -126,7 +126,7 @@ def main() -> int:
             if doc["path"] not in index_text:
                 problems.append(f"INDEX.md 未列出文档：{doc['path']}")
 
-    root_agents = ROOT.parent / "AGENTS.md"
+    root_agents = ROOT / manifest.get("entry", "AGENTS.md")
     snippet = ROOT / "snippets" / "project-AGENTS.md"
 
     entry = manifest.get("entry")
@@ -137,9 +137,9 @@ def main() -> int:
         problems.append("缺跨工作区入口：根 AGENTS.md")
     else:
         entry_text = read_text(root_agents)
-        if "shared/VERSION" not in entry_text:
-            problems.append("根 AGENTS.md 未指向 shared/VERSION（版本单一源）")
-        for name in ("shared/INDEX.md", "shared/settings/INDEX.md"):
+        if "VERSION" not in entry_text:
+            problems.append("根 AGENTS.md 未指向 VERSION（版本单一源）")
+        for name in ("INDEX.md", "settings/INDEX.md"):
             if name not in entry_text:
                 problems.append(f"根 AGENTS.md 未指向 {name}")
         if "bootstrap.py" not in entry_text:

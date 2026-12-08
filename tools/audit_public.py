@@ -1,6 +1,6 @@
 """拉取公库后的安全与逻辑审查（E-21 / K-21）。
 
-用法：python3 shared/tools/audit_public.py [--path mirror/mycelium] [--trusted <author>...]
+用法：python3 tools/audit_public.py [--path mirror/mycelium] [--trusted <author>...]
 只报告，不改文件；结论由 agent 判断。
 """
 import argparse

@@ -37,11 +37,11 @@ git rev-parse HEAD
 macOS：
 
 ```bash
-python3 shared/tools/verify.py
-python3 shared/tools/tidy.py
-python3 shared/tools/test_bootstrap.py
-python3 shared/tools/scan_secrets.py
-cat shared/VERSION
+python3 tools/verify.py
+python3 tools/tidy.py
+python3 tools/test_bootstrap.py
+python3 tools/scan_secrets.py
+cat VERSION
 git rev-parse HEAD
 ```
 

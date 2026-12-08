@@ -1,8 +1,8 @@
 """记录一次喜恶判断（-3..+3），用于逐步勾勒主观偏好的边界。
 
 用法：
-  python3 shared/tools/prefer.py --context "改规则" --option "把 M-39 写成入口级" --score 2 --reason "能减少决策犹豫"
-  python3 shared/tools/prefer.py --show
+  python3 tools/prefer.py --context "改规则" --option "把 M-39 写成入口级" --score 2 --reason "能减少决策犹豫"
+  python3 tools/prefer.py --show
 """
 import argparse
 import datetime

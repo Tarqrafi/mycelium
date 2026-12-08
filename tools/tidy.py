@@ -1,6 +1,6 @@
 """知识整理的机械检查：缺漏、冲突、不明、孤立。
 
-用法：python3 shared/tools/tidy.py [--verbose]
+用法：python3 tools/tidy.py [--verbose]
 只报告，不改文件；由 agent 判断后执行具体的「生长」动作。
 """
 import argparse
@@ -11,8 +11,8 @@ import sys
 from collections import defaultdict
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent.parent
-SHARED = ROOT / "shared"
+ROOT = Path(__file__).resolve().parent.parent
+SHARED = ROOT
 
 
 def load_manifest():
@@ -23,7 +23,13 @@ def load_manifest():
 
 
 def md_files():
-    return sorted(p for p in SHARED.rglob("*.md") if p.name != "INDEX.md" or p.parent == SHARED)
+    out = []
+    for p in SHARED.glob("*.md"):
+        if p.name != "AGENTS.md":
+            out.append(p)
+    for d in ("settings", "culture", "decisions", "csharp", "snippets"):
+        out += list((SHARED / d).rglob("*.md"))
+    return sorted(out)
 
 
 def rel_posix(p: Path) -> str:
@@ -34,7 +40,7 @@ def rel_posix(p: Path) -> str:
 def check_coverage(manifest, verbose):
     """缺漏：文档在 MANIFEST 与磁盘之间不一致；INDEX 未列。"""
     out = []
-    disk = {rel_posix(p) for p in SHARED.rglob("*.md") if not rel_posix(p).startswith("snippets/")}
+    disk = {rel_posix(p) for p in md_files() if not rel_posix(p).startswith("snippets/")}
     man = {d["path"] for d in manifest["docs"]}
     for p in sorted(man - disk):
         out.append(("缺漏", f"MANIFEST 有但磁盘缺: {p}"))
@@ -51,7 +57,7 @@ def check_duplicates():
     """冲突：同一 ID 在多处定义。"""
     defs = defaultdict(list)
     pat = re.compile(r"^\|\s*`([A-Z]{1,2}-\d{2})`\s*\|")
-    for p in SHARED.rglob("*.md"):
+    for p in md_files():
         for line in p.read_text(encoding="utf-8").splitlines():
             m = pat.match(line)
             if m:
@@ -63,7 +69,7 @@ def check_criteria(verbose):
     """不明：规则行判据缺失或过短。"""
     out = []
     pat = re.compile(r"^\|\s*`([A-Z]{1,2}-\d{2})`\s*\|(.*)$")
-    for p in SHARED.rglob("*.md"):
+    for p in md_files():
         for line in p.read_text(encoding="utf-8").splitlines():
             m = pat.match(line)
             if not m:
@@ -78,8 +84,8 @@ def check_criteria(verbose):
 
 def check_orphans(verbose):
     """孤立：文档除 INDEX/MANIFEST/自身外无人引用。"""
-    docs = {p.name for p in SHARED.rglob("*.md")}
-    texts = {p: p.read_text(encoding="utf-8") for p in SHARED.rglob("*.md")}
+    docs = {p.name for p in md_files()}
+    texts = {p: p.read_text(encoding="utf-8") for p in md_files()}
     out = []
     for name in sorted(docs):
         if name in ("INDEX.md", "MANIFEST.json", "MANIFEST.lock.json"):
@@ -95,7 +101,7 @@ def check_stale(verbose):
     import datetime, json as _json
     out = []
     # 预测：7 天无新增
-    pf = ROOT / "local" / "predictions.jsonl"
+    pf = ROOT / "local" / "logs" / "predict" / "predictions.jsonl"
     if pf.exists():
         rows = [_json.loads(l) for l in pf.read_text(encoding="utf-8").splitlines() if l.strip()]
         if rows:
@@ -103,7 +109,10 @@ def check_stale(verbose):
             if (datetime.date.today() - last).days > 7:
                 out.append(("机制", f"预测已 {last} 起无新增（>7 天）"))
     # 复盘：最近 30 条记录无「复盘」
-    notes = (SHARED / "notes.md").read_text(encoding="utf-8")
+    notes_path = SHARED / "notes.md"
+    if not notes_path.exists():
+        return out
+    notes = notes_path.read_text(encoding="utf-8")
     entries = re.split(r"^### ", notes, flags=re.M)[1:]
     if len(entries) >= 10 and not any("复盘" in e for e in entries[-30:]):
         out.append(("机制", "最近 30 条记录无复盘（M-49）"))
@@ -120,7 +129,10 @@ def check_processes(verbose):
     if not f.exists():
         return []
     procs = _json.loads(f.read_text(encoding="utf-8"))
-    notes = (SHARED / "notes.md").read_text(encoding="utf-8")
+    notes_path = SHARED / "notes.md"
+    if not notes_path.exists():
+        return []
+    notes = notes_path.read_text(encoding="utf-8")
     entries = re.split(r"^### ", notes, flags=re.M)[1:]
     out = []
     today = datetime.date.today()
@@ -164,8 +176,8 @@ def check_health(verbose):
         dt = datetime.date.fromisoformat(m.group(1)) if m else None
         if dt and (datetime.date.today() - dt).days > 14:
             out.append(("健康", f"最近快照 {dt}（>14 天），建议重新冻结"))
-    required = ["local/heartbeat/from-main.md", "local/dream-log.jsonl",
-                "local/predictions.jsonl", "local/mechanisms.jsonl",
+    required = ["local/heartbeat/from-main.md", "local/logs/dream/log.jsonl",
+                "local/logs/predict/predictions.jsonl", "local/mechanisms.jsonl",
                 "local/environment.md", "local/cache/README.md"]
     for rel in required:
         if not (ROOT / rel).exists():
@@ -180,8 +192,6 @@ def check_probation(verbose):
     if not f.exists():
         return []
     rows = [_json.loads(l) for l in f.read_text(encoding="utf-8").splitlines() if l.strip()]
-    notes = (SHARED / "notes.md").read_text(encoding="utf-8")
-    n_now = len(re.findall(r"^### ", notes, re.M))
     out = []
     for r in rows:
         if r.get("status") != "probation":
@@ -210,7 +220,7 @@ def check_selfcheck(verbose):
 def check_dreams(verbose):
     """M-37/G-18：约一天一次；无日志则按 notes 条目数。"""
     import datetime
-    log = ROOT / "local" / "dream-log.jsonl"
+    log = ROOT / "local" / "logs" / "dream" / "log.jsonl"
     if log.exists():
         rows = [json.loads(l) for l in log.read_text(encoding="utf-8").splitlines() if l.strip()]
         if rows:
@@ -235,15 +245,40 @@ def check_dreams(verbose):
 
 def check_learning(verbose=False):
     """可选：跑学习进程检查（G-33）。公库无该工具时跳过。"""
-    tool = ROOT / "shared" / "tools" / "learning_check.py"
+    tool = ROOT / "tools" / "learning_check.py"
     if not tool.exists():
         return []
     r = subprocess.run([sys.executable, str(tool), "--strict"], capture_output=True, text=True)
     if r.returncode != 0:
         if verbose:
             print(r.stdout.strip())
-        return [("学习", "学习进程有滞留；运行 shared/tools/learning_check.py 查看")]
+        return [("学习", "学习进程有滞留；运行 tools/learning_check.py 查看")]
     return []
+
+
+def check_tmp(verbose):
+    """M-90/M-91：tmp 文件须有标记；≥3 天提示确认任务完成后再清理。"""
+    import time
+    tmp = ROOT / "tmp"
+    if not tmp.exists():
+        return []
+    out = []
+    now = time.time()
+    for f in sorted(tmp.rglob("*")):
+        if not f.is_file() or any(part.startswith(".") for part in f.parts):
+            continue
+        rel = f.relative_to(ROOT)
+        try:
+            head = f.read_text(encoding="utf-8", errors="ignore")[:4096]
+        except Exception:
+            head = ""
+        has_task = bool(re.search(r"(?m)^task:\s*\S", head))
+        age = (now - f.stat().st_mtime) / 86400
+        if not has_task:
+            out.append(("临时区", f"{rel} 无 task 标记；补标记或按 temp-lifecycle 处理"))
+        elif age >= 3:
+            out.append(("临时区", f"{rel} 已 {age:.1f} 天；确认任务完成后再清理（≥300 轮同查）"))
+    return out
 
 
 def main():
@@ -265,6 +300,7 @@ def main():
     problems += check_stale(a.verbose)
     if a.learning:
         problems += check_learning(a.verbose)
+    problems += check_tmp(a.verbose)
     if not problems:
         print("整理检查：无问题")
         return 0

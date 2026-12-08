@@ -49,7 +49,7 @@ lang: zh
 
 - `local/evolution/state.json`：generation / open / backlog；
 - `local/evolution/log.jsonl`：每轮 start / close；
-- 工具：`python3 shared/tools/evolution.py --status|--start|--close`。
+- 工具：`python3 tools/evolution.py --status|--start|--close`。
 
 ## 空负载测试（EVO-0001，2026-12-07）
 

@@ -1,6 +1,6 @@
 """跨平台系统通知，供心跳等会话提示用户。
 
-用法：python3 shared/tools/notify.py "标题" "正文"
+用法：python3 tools/notify.py "标题" "正文"
 macOS 用 osascript（通知中心）；Windows 用 PowerShell 弹窗；Linux 用 notify-send。
 """
 import shutil

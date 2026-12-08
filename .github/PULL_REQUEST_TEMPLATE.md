@@ -8,6 +8,6 @@
 
 ## 检查
 
-- [ ] 版本号已按 `shared/settings/version.md` 递增
+- [ ] 版本号已按 `settings/version.md` 递增
 - [ ] `check_pr.py` / `verify.py` / `test_bootstrap.py` / `scan_secrets.py` 通过
 - [ ] 没有个人数据、绝对路径、令牌

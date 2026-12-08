@@ -1,6 +1,6 @@
 """扫描仓库中的疑似密钥（公开库闸门用）。
 
-用法：python3 shared/tools/scan_secrets.py [路径]（默认仓库根）
+用法：python3 tools/scan_secrets.py [路径]（默认仓库根）
 退出码：0 干净；1 发现疑似密钥。
 """
 import re

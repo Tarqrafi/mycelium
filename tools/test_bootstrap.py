@@ -15,7 +15,7 @@ import tempfile
 from pathlib import Path
 
 KB = Path(__file__).resolve().parent.parent
-ROOT = KB.parent
+ROOT = KB
 BOOT = KB / "tools" / "bootstrap.py"
 VERIFY = KB / "tools" / "verify.py"
 PY = sys.executable
@@ -33,7 +33,7 @@ def boot(target, *extra):
 
 
 def verify_rc(kb_dir):
-    return subprocess.run([PY, str(kb_dir / "shared" / "tools" / "verify.py")], stdout=subprocess.DEVNULL).returncode
+    return subprocess.run([PY, str(kb_dir / "tools" / "verify.py")], stdout=subprocess.DEVNULL).returncode
 
 
 def main():
@@ -111,23 +111,24 @@ def main():
 
     # T11 模板硬编码绝对路径 → verify 拒绝
     kb2 = base / "kb_snippet"
-    shutil.copytree(KB, kb2 / "shared")
+    shutil.copytree(KB, kb2, ignore=shutil.ignore_patterns("tools","local","mirror","lab","tasks","tmp","$inbox","$output","sync",".git","share"))
+    shutil.copytree(ROOT / "tools", kb2 / "tools")
     shutil.copy(ROOT / "AGENTS.md", kb2 / "AGENTS.md")
-    sp = kb2 / "shared" / "snippets" / "project-AGENTS.md"
+    sp = kb2 / "snippets" / "project-AGENTS.md"
     sp.write_text(sp.read_text(encoding="utf-8").replace("@KB_ROOT@", "C:" + chr(92) + "hard" + chr(92) + "coded"), encoding="utf-8", newline="\n")
     check("T11 模板硬编码被拒", verify_rc(kb2) == 1)
 
     # T12 入口文件硬编码绝对路径 → verify 拒绝
     kb3 = base / "kb_entry"
-    shutil.copytree(KB, kb3 / "shared")
+    shutil.copytree(KB, kb3, ignore=shutil.ignore_patterns("tools","local","mirror","lab","tasks","tmp","$inbox","$output","sync",".git","share"))
+    shutil.copytree(ROOT / "tools", kb3 / "tools")
     entry = kb3 / "AGENTS.md"
     entry.write_bytes((ROOT / "AGENTS.md").read_bytes())
     entry.write_text("根：`C:" + chr(92) + "hard" + chr(92) + "coded`\n" + entry.read_text(encoding="utf-8"), encoding="utf-8", newline="\n")
     check("T12 入口硬编码被拒", verify_rc(kb3) == 1)
 
-    # T13 默认工作区的子目录跳过
-    (ROOT / "shared").exists()
-    check("T13 默认工作区子目录跳过", subprocess.run([PY, str(BOOT), "--target", str(KB)]).returncode == 0 and not (KB / "AGENTS.md").exists())
+    # T13 默认工作区跳过（KB 自身）
+    check("T13 默认工作区跳过", subprocess.run([PY, str(BOOT), "--target", str(KB)]).returncode == 0)
 
     # T14 BOM 保留且只有一个
     t14 = base / "t14"; t14.mkdir()

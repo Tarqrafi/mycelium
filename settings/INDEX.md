@@ -26,8 +26,8 @@ lang: zh
 ## 新增文档的步骤
 
 1. 写文件：frontmatter 的 `doc` 必须等于文件名（不含 `.md`）。
-2. `shared/MANIFEST.lock.json` 的 `docs` 加一条：`path`、`kind`、`sha256`（先用 0 占位）。
-3. `shared/INDEX.md` 的表里加一行（校验要求路径出现在清单中）。
-4. 跑 `python3 shared/tools/verify.py --update`，再跑一次确认通过。
-5. 按 `version.md` 递增 `shared/VERSION`；根 `AGENTS.md` 不写版本行，只保留指针。
+2. `MANIFEST.lock.json` 的 `docs` 加一条：`path`、`kind`、`sha256`（先用 0 占位）。
+3. `INDEX.md` 的表里加一行（校验要求路径出现在清单中）。
+4. 跑 `python3 tools/verify.py --update`，再跑一次确认通过。
+5. 按 `version.md` 递增 `VERSION`；根 `AGENTS.md` 不写版本行，只保留指针。
 

@@ -7,7 +7,7 @@
     "windows",
     "macos"
   ],
-  "entry": "../AGENTS.md",
+  "entry": "AGENTS.md",
   "bootstrap": "bootstrap.json",
   "path_token": "@KB_ROOT@",
   "on_demand": [

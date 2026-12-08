@@ -4,12 +4,12 @@
     {
       "path": "INDEX.md",
       "kind": "index",
-      "sha256": "0c0968d1b661f9d44ec3817469945a460706bfc3c6b672c99ba584674e1d0bf7"
+      "sha256": "a5602fca365a9497b212b8f12ba2b4c79584ce162a483331ded8d9dc5787b3a8"
     },
     {
       "path": "self.md",
       "kind": "facts",
-      "sha256": "da79acef1d65ceb706b89728945944af245a435a90853eb8e490b3cb8bd71187"
+      "sha256": "1de8e0a37ee814d6e433134ac98a0c6bed889b54ed4c17140d8da0ddbb53ae5a"
     },
     {
       "path": "relations.md",
@@ -24,22 +24,22 @@
     {
       "path": "lifecycle.md",
       "kind": "rules",
-      "sha256": "e390561153e18bf94f4ee6ca1585accebb82cdc6580afa90ae81842bef108044"
+      "sha256": "a6aedb0152fd950413f3499a654490e70b5b4f381ec00abb13b5bf8427e8602a"
     },
     {
       "path": "settings/INDEX.md",
       "kind": "index",
-      "sha256": "da9f759fa78dc9fe243a9b7d876ecaccec8361445d5712c81e6fa341737e7333"
+      "sha256": "f7c4037b5a20f3400ed75384369eb35e5ebde283075d07bac7e8b4cf6f70fdc3"
     },
     {
       "path": "settings/ids.md",
       "kind": "reference",
-      "sha256": "fdbab4ae0cbeb3164d32dd2001d7f02e5d0c4d09c13d73cc2e67c41be8e5a8b8"
+      "sha256": "484fee064744f7173f82521733e1d997f5052656aa48f484ee3ad073ba199e83"
     },
     {
       "path": "settings/version.md",
       "kind": "reference",
-      "sha256": "ef91ba33980fbe8079da26b0dc8d055db1b722bd4140feaf655b503311bb37ea"
+      "sha256": "a5c70dd9e23aa0dd65a9e1f50eb803007f7a57329e7101010d0c4ff9764f1886"
     },
     {
       "path": "settings/params.md",
@@ -59,7 +59,7 @@
     {
       "path": "epistemics.md",
       "kind": "rules",
-      "sha256": "0d52d48e3a37a7555870dca0bff786ccb7b3b2e50993fefb8e63d6e3c5e27f6f"
+      "sha256": "15e7f8969ac015cef21b8f04f1b787bf7d7c8670308fa2d58e2847de0e4ff8a0"
     },
     {
       "path": "principles.md",
@@ -74,12 +74,12 @@
     {
       "path": "environment.md",
       "kind": "facts",
-      "sha256": "939482cc9d5f2db0ef7f251b3d9a7b0b454f17d7a5fb7d4b1a08561e01627c1c"
+      "sha256": "ab5c1a81d220c5907a21880c7e922f06a13e5104a0075e8bd98240b516db31b0"
     },
     {
       "path": "discipline.md",
       "kind": "rules",
-      "sha256": "c57a6f36cdff7a2bac2b3e32348f6456d0c329905d0348376f4515a1c734b639"
+      "sha256": "09271aa400c908dc8959f56523e0ea3ca5af3a91fe6f82536d05e5b34db0b1c2"
     },
     {
       "path": "settings/checks.md",
@@ -89,17 +89,17 @@
     {
       "path": "settings/load-profiles.md",
       "kind": "reference",
-      "sha256": "858931ac42233140c8d288b84b1ef42c935d16241f08ece372ca28fbd6f1f3f8"
+      "sha256": "1f6a4b871df69e98c488aa3599f76208726084c43cb1089acca4fac46465aab6"
     },
     {
       "path": "settings/evolution-loop.md",
       "kind": "reference",
-      "sha256": "33e37a0908c75aae2250bbd0f713441d54aefa7b71b84f1a0e9b3209ab075719"
+      "sha256": "496952360c766fb57b80fa892fed7c5effa60b33a67957a332ec805d75b7974c"
     },
     {
       "path": "settings/cross-machine-sync.md",
       "kind": "reference",
-      "sha256": "e651406871b933e32e6deecde3c59ca04e228f45a637eb5b85ff2c8fd185e81b"
+      "sha256": "2b5a480cb05d226edf584d7965caea688d48fa4aa8ecd49015ad09bf2d482628"
     }
   ]
 }

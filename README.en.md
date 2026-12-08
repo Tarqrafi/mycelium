@@ -10,7 +10,7 @@
 Not a document collection, but **behavioral conventions an agent can read and execute**:
 
 - Entry: `AGENTS.md` (protocol + pointers)
-- Index: `shared/INDEX.md`
+- Index: `INDEX.md`
 - Rule families: `E` environment, `P` principles, `K` epistemics, `D` discipline, `G` lifecycle, `M` self-knowledge, `L` language
 - Tools: verify, tidy, predict, dream, secret scan
 
@@ -27,7 +27,7 @@ Not a document collection, but **behavioral conventions an agent can read and ex
 
 1. Place the repository anywhere;
 2. Point your project's `AGENTS.md` to this repo's `AGENTS.md`, or run `bootstrap.py`;
-3. The agent reads `shared/INDEX.md` in blocks — no need to read everything each turn.
+3. The agent reads `INDEX.md` in blocks — no need to read everything each turn.
 
 ## Status
 

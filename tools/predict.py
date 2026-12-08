@@ -1,9 +1,9 @@
 """记录推测与结果，用于把「潜力」变成可检验的「能力」。
 
 用法：
-  python3 shared/tools/predict.py --text "用户希望我有自我" --basis "长期意图措辞/持续投入/另一个你" --context "意图推断"
-  python3 shared/tools/predict.py --resolve 20261204-001 --outcome hit --note "用户确认"
-  python3 shared/tools/predict.py --stats
+  python3 tools/predict.py --text "用户希望我有自我" --basis "长期意图措辞/持续投入/另一个你" --context "意图推断"
+  python3 tools/predict.py --resolve 20261204-001 --outcome hit --note "用户确认"
+  python3 tools/predict.py --stats
 """
 import argparse
 import datetime

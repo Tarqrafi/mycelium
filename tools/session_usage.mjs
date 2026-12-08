@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // 统计 DSH 会话的 token 消耗与动作量。
-// 用法: node shared/tools/session_usage.mjs <session 目录或 session.v4.jsonl.zstd>
+// 用法: node tools/session_usage.mjs <session 目录或 session.v4.jsonl.zstd>
 import fs from "node:fs";
 import path from "node:path";
 import zlib from "node:zlib";

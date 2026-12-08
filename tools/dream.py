@@ -3,8 +3,8 @@
 间隔以「天」为主，约 1 天 1 次，范围 0.5–2 天：有收获缩短；连续两次无收获延长。轮数参考 30–60/天。
 会话总数取自 ~/.dsh/sessions/<workspace-slug>/ 的会话目录数。
 用法：
-  python3 shared/tools/dream.py --record --harvest yes --candidates 3 --note "..."
-  python3 shared/tools/dream.py --status
+  python3 tools/dream.py --record --harvest yes --candidates 3 --note "..."
+  python3 tools/dream.py --status
 """
 import argparse
 import json
