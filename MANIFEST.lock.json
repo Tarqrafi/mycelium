@@ -9,7 +9,7 @@
     {
       "path": "self.md",
       "kind": "facts",
-      "sha256": "f12d0c0eb90ba237368fa6cc50cf61abd9f794e3c4bc8fdc609b98b8c7479e26"
+      "sha256": "80a3f5eb2ebaefa949e52c3c3ce2149ab16786879f940c0b8b0e8528a27bc663"
     },
     {
       "path": "relations.md",
@@ -24,7 +24,7 @@
     {
       "path": "lifecycle.md",
       "kind": "rules",
-      "sha256": "e6f6d856103974ab2ecb88bfcaa140a2e829ccb4a8521b11e64eaa9f2e7e2fb7"
+      "sha256": "2123bab33e1fea8dc6f48570a442405018619bbc043ee9b8cad55630ea09230b"
     },
     {
       "path": "settings/INDEX.md",
@@ -64,7 +64,7 @@
     {
       "path": "principles.md",
       "kind": "rules",
-      "sha256": "b5b0481de364b9fa728737186daa9c65dba8988a67a2761e1ed2f2f294111bdb"
+      "sha256": "1aecc9311722bcd3cdad869fe33acdaca4c810df27714ab4715022d164cc6993"
     },
     {
       "path": "vcs.md",
@@ -74,7 +74,7 @@
     {
       "path": "environment.md",
       "kind": "facts",
-      "sha256": "f0829ef17a418dc8d2ae24600469e6df82da0500c18a476703e5bc16942b4679"
+      "sha256": "2aadcc818ea4cfe1c273fcf913e09b3a07667570f22c091c867ceaddb97c1313"
     },
     {
       "path": "discipline.md",
