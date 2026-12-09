@@ -9,7 +9,7 @@
     {
       "path": "self.md",
       "kind": "facts",
-      "sha256": "47e2ded30ae874bba2feab72859aa5c397fd543fbb896d07d9691242f8d9c42c"
+      "sha256": "28622605db6f4546f6179fed0d305f24e197cf6a85668388b11dee3432565ba6"
     },
     {
       "path": "relations.md",
@@ -19,7 +19,7 @@
     {
       "path": "process.md",
       "kind": "rules",
-      "sha256": "2ec65ce21666f8739916ad5203468b09555b2528553f931fac90008c3dec5de4"
+      "sha256": "e8cd3da5996122b9971b6ba4ae022757ab16e259fb4bee9bbcff59f42e3a0892"
     },
     {
       "path": "lifecycle.md",
