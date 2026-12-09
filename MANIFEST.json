@@ -35,7 +35,11 @@
     "relations.md",
     "tools/predict.py",
     "tools/dream.py",
-    "tools/audit_public.py"
+    "tools/audit_public.py",
+    "settings/optimization.md",
+    "settings/importance.md",
+    "settings/impact-check.md",
+    "settings/trust-sync.md"
   ],
   "precedence": {
     "MUST": "shared-overrides-project",

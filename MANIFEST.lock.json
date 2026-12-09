@@ -4,7 +4,7 @@
     {
       "path": "INDEX.md",
       "kind": "index",
-      "sha256": "ab25952b2d5956fd952b0800c1100493d67a4322f5dedba9302b2ff9115518c6"
+      "sha256": "71e3a1a95fa135719319d9ea38a93d7e2637586b306f83d54bc3fe1b602cfbe0"
     },
     {
       "path": "self.md",
@@ -29,7 +29,7 @@
     {
       "path": "settings/INDEX.md",
       "kind": "index",
-      "sha256": "364ec1c857f525cf561d9cfff8e9d941c8fc15eb6f0f6fb6238fd7c94c4a915d"
+      "sha256": "f469fb6508c50c755c431a09219828042195fa07ee3c7e3dc3383e6071cbe9c8"
     },
     {
       "path": "settings/ids.md",
@@ -59,12 +59,12 @@
     {
       "path": "epistemics.md",
       "kind": "rules",
-      "sha256": "3bc1e7a1e8c57e68f4f96ee9ba38cca9656f44e21f746882db729a62f2771175"
+      "sha256": "2c252681d6519d93278641cf983ee8d4a3592b10cb5b99174b96db15ae1a9d4c"
     },
     {
       "path": "principles.md",
       "kind": "rules",
-      "sha256": "1aecc9311722bcd3cdad869fe33acdaca4c810df27714ab4715022d164cc6993"
+      "sha256": "a8925c4030d4c097f051aab193d7b1fed413b8540c9f3255a08dae684a05a5e9"
     },
     {
       "path": "vcs.md",
@@ -125,6 +125,26 @@
       "path": "settings/engineering.md",
       "kind": "reference",
       "sha256": "4984efc1842a48a0767d7cfb658ccb24d012ff07e3f3439d75e32c6e423424f8"
+    },
+    {
+      "path": "settings/optimization.md",
+      "kind": "reference",
+      "sha256": "140ccc1997ffd5f9a137d627ef6983f25347e72a30eba6cef6640dfb3533b0ea"
+    },
+    {
+      "path": "settings/importance.md",
+      "kind": "reference",
+      "sha256": "86e7b698a4f7b8e8c4efe14fdf8e34c750ed61a32bec4d5a70f2cf10ebf38d12"
+    },
+    {
+      "path": "settings/impact-check.md",
+      "kind": "reference",
+      "sha256": "6de7f3497ff67438c1c86958c4494574be4b0fd871c92b28addedcbe6205372b"
+    },
+    {
+      "path": "settings/trust-sync.md",
+      "kind": "reference",
+      "sha256": "b4a089c50b3d5a78770ef6d020c4349e02a145616f69d554fafbc23ce783976e"
     }
   ]
 }

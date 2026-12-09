@@ -13,6 +13,10 @@ lang: zh
 | --- | --- |
 | `ids.md` | ID 族前缀与所属文档 |
 | `version.md` | 版本号规则 |
+| `optimization.md` | 优化概念、维度与验收 |
+| `importance.md` | 重要度五轴三档 |
+| `impact-check.md` | 影响/效果检查 |
+| `trust-sync.md` | 信任分级分批拉取 |
 | `checks.md` | 自检窗口与阈值 |
 | `params.md` | 可调参数 |
 | `load-profiles.md` | 上下文加载档位 |
