@@ -13,6 +13,7 @@ lang: zh
 | --- | --- |
 | `ids.md` | ID 族前缀与所属文档 |
 | `version.md` | 版本号规则 |
+| `molting.md` | 蜕壳：同身份换壳 |
 | `optimization.md` | 优化概念、维度与验收 |
 | `importance.md` | 重要度五轴三档 |
 | `impact-check.md` | 影响/效果检查 |

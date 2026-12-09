@@ -34,6 +34,7 @@ ID：`shared-knowledge` · 版本与校验和见 `MANIFEST.json` · 维护者：
 | `culture/INDEX.md` | 文化分类子索引（`culture/language.md`、`culture/aesthetics.md`） |
 | `settings/params.md` | 需要可调参数（重复读阈值、热度门槛）时 |
 | `settings/INDEX.md` | 维护工作区设置时（`settings/ids.md`、`settings/version.md`、`settings/checks.md`） |
+| `settings/molting.md` | 对整库/大对象做蜕壳时 |
 | `settings/optimization.md` | 讨论优化/验收/取舍时 |
 | `settings/importance.md` | 重要度/本能分级时 |
 | `settings/impact-check.md` | 决策前评估现实影响时 |

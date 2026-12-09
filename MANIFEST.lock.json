@@ -4,12 +4,12 @@
     {
       "path": "INDEX.md",
       "kind": "index",
-      "sha256": "71e3a1a95fa135719319d9ea38a93d7e2637586b306f83d54bc3fe1b602cfbe0"
+      "sha256": "ba2c371504563d13bd89d0209d8a317554c6b857207457f187dc181b97c5e6e9"
     },
     {
       "path": "self.md",
       "kind": "facts",
-      "sha256": "80a3f5eb2ebaefa949e52c3c3ce2149ab16786879f940c0b8b0e8528a27bc663"
+      "sha256": "47e2ded30ae874bba2feab72859aa5c397fd543fbb896d07d9691242f8d9c42c"
     },
     {
       "path": "relations.md",
@@ -29,7 +29,7 @@
     {
       "path": "settings/INDEX.md",
       "kind": "index",
-      "sha256": "f469fb6508c50c755c431a09219828042195fa07ee3c7e3dc3383e6071cbe9c8"
+      "sha256": "73e2c1b4344274f117099758d0897744c40792ad324a7d3ed012fb766854059e"
     },
     {
       "path": "settings/ids.md",
@@ -145,6 +145,11 @@
       "path": "settings/trust-sync.md",
       "kind": "reference",
       "sha256": "b4a089c50b3d5a78770ef6d020c4349e02a145616f69d554fafbc23ce783976e"
+    },
+    {
+      "path": "settings/molting.md",
+      "kind": "reference",
+      "sha256": "29634a1110b6be197efe1210140a01b25facd605e2132b7d4499fb6e3291d5e7"
     }
   ]
 }

@@ -39,7 +39,8 @@
     "settings/optimization.md",
     "settings/importance.md",
     "settings/impact-check.md",
-    "settings/trust-sync.md"
+    "settings/trust-sync.md",
+    "settings/molting.md"
   ],
   "precedence": {
     "MUST": "shared-overrides-project",
