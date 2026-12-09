@@ -25,7 +25,7 @@ def load_manifest():
 def md_files():
     out = []
     meta = {"AGENTS.md", "README.md", "README.en.md", "BASELINE.md",
-            "CONTRIBUTING.md", "GOVERNANCE.md", "SECURITY.md", "LICENSE"}
+            "CONTRIBUTING.md", "GOVERNANCE.md", "SECURITY.md", "LICENSE", "backlog.md"}
     for p in SHARED.glob("*.md"):
         if p.name not in meta:
             out.append(p)

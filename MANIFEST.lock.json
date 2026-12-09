@@ -9,7 +9,7 @@
     {
       "path": "self.md",
       "kind": "facts",
-      "sha256": "accd34de9c02861b4ac71a34f9222dc18e0d14ede3dade5b3617b33fc20ed058"
+      "sha256": "f12d0c0eb90ba237368fa6cc50cf61abd9f794e3c4bc8fdc609b98b8c7479e26"
     },
     {
       "path": "relations.md",
@@ -64,7 +64,7 @@
     {
       "path": "principles.md",
       "kind": "rules",
-      "sha256": "18f07222656283e8c5ae8a592aedc96f4844bb2fcb62674230fbf1b46e724c8a"
+      "sha256": "b5b0481de364b9fa728737186daa9c65dba8988a67a2761e1ed2f2f294111bdb"
     },
     {
       "path": "vcs.md",
@@ -74,7 +74,7 @@
     {
       "path": "environment.md",
       "kind": "facts",
-      "sha256": "fc7e72e52e55de18346eefc3fac9533597161bc50edde8f0dc8f00cf9ef95851"
+      "sha256": "f0829ef17a418dc8d2ae24600469e6df82da0500c18a476703e5bc16942b4679"
     },
     {
       "path": "discipline.md",
