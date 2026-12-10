@@ -4,7 +4,7 @@
     {
       "path": "INDEX.md",
       "kind": "index",
-      "sha256": "ba2c371504563d13bd89d0209d8a317554c6b857207457f187dc181b97c5e6e9"
+      "sha256": "96fe30edfd32bf10055a00a8e5900b1934580c6512205ac1d4bfbade2871c38d"
     },
     {
       "path": "self.md",
@@ -29,7 +29,7 @@
     {
       "path": "settings/INDEX.md",
       "kind": "index",
-      "sha256": "73e2c1b4344274f117099758d0897744c40792ad324a7d3ed012fb766854059e"
+      "sha256": "02600c25914d9b7651806d93ac3224e13e5fb6b6a7d4e2a6e3a376c77eb856e7"
     },
     {
       "path": "settings/ids.md",
@@ -94,7 +94,7 @@
     {
       "path": "settings/load-profiles.md",
       "kind": "reference",
-      "sha256": "309bc956741c835e7456aee450c9db926c6722cc24e03f89db504917813d738d"
+      "sha256": "c9d6e398e267d185ff17915fc7e7b9f9e6337730f8e1638636ec30dd4226b1e8"
     },
     {
       "path": "settings/evolution-loop.md",
@@ -109,12 +109,12 @@
     {
       "path": "settings/cross-machine-sync.md",
       "kind": "reference",
-      "sha256": "2b5a480cb05d226edf584d7965caea688d48fa4aa8ecd49015ad09bf2d482628"
+      "sha256": "a33850085b17fef6d8c9d9b45253ae201b53919b297b0b941a5d2180b251e3cc"
     },
     {
       "path": "settings/external-memory.md",
       "kind": "reference",
-      "sha256": "350e9f8fa9ba84ffba71a43a2355f893b6afcbde77497faa4947029218976613"
+      "sha256": "8a76c02ee720e18bd0272763464fcc41757c5ebff7caea8b6dc1b79770e72c65"
     },
     {
       "path": "settings/concept-space.md",
@@ -127,9 +127,9 @@
       "sha256": "4984efc1842a48a0767d7cfb658ccb24d012ff07e3f3439d75e32c6e423424f8"
     },
     {
-      "path": "settings/optimization.md",
+      "path": "settings/impact-check.md",
       "kind": "reference",
-      "sha256": "140ccc1997ffd5f9a137d627ef6983f25347e72a30eba6cef6640dfb3533b0ea"
+      "sha256": "6de7f3497ff67438c1c86958c4494574be4b0fd871c92b28addedcbe6205372b"
     },
     {
       "path": "settings/importance.md",
@@ -137,19 +137,14 @@
       "sha256": "86e7b698a4f7b8e8c4efe14fdf8e34c750ed61a32bec4d5a70f2cf10ebf38d12"
     },
     {
-      "path": "settings/impact-check.md",
+      "path": "settings/optimization.md",
       "kind": "reference",
-      "sha256": "6de7f3497ff67438c1c86958c4494574be4b0fd871c92b28addedcbe6205372b"
+      "sha256": "140ccc1997ffd5f9a137d627ef6983f25347e72a30eba6cef6640dfb3533b0ea"
     },
     {
-      "path": "settings/trust-sync.md",
+      "path": "settings/estimation.md",
       "kind": "reference",
-      "sha256": "b4a089c50b3d5a78770ef6d020c4349e02a145616f69d554fafbc23ce783976e"
-    },
-    {
-      "path": "settings/molting.md",
-      "kind": "reference",
-      "sha256": "29634a1110b6be197efe1210140a01b25facd605e2132b7d4499fb6e3291d5e7"
+      "sha256": "a5d396b4f389547e21127662115f2da6a34b595bebc9eb24e3c1a7f64d1e9d5c"
     }
   ]
 }

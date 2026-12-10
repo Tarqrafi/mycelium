@@ -38,9 +38,9 @@ ID：`shared-knowledge` · 版本与校验和见 `MANIFEST.json` · 维护者：
 | `settings/optimization.md` | 讨论优化/验收/取舍时 |
 | `settings/importance.md` | 重要度/本能分级时 |
 | `settings/impact-check.md` | 决策前评估现实影响时 |
-| `settings/trust-sync.md` | 分批拉取陌生来源时 |
 | `settings/checks.md` | 新增 / 检查机制时（检查窗口与阈值目录） |
 | `settings/temp-lifecycle.md` | 清理临时区时（D0–D7 删除排序） |
+| `settings/estimation.md` | 执行前估难度、执行后回归时 |
 | `settings/load-profiles.md` | 上下文紧张 / 简单只读时选加载档位 |
 | `settings/evolution-loop.md` | 启动 / 审查自我进化的一轮时 |
 | `settings/cross-machine-sync.md` | 在两台机器之间同步后验证时 |

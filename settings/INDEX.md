@@ -17,9 +17,9 @@ lang: zh
 | `optimization.md` | 优化概念、维度与验收 |
 | `importance.md` | 重要度五轴三档 |
 | `impact-check.md` | 影响/效果检查 |
-| `trust-sync.md` | 信任分级分批拉取 |
 | `checks.md` | 自检窗口与阈值 |
 | `params.md` | 可调参数 |
+| `estimation.md` | 难度预估与回归 |
 | `load-profiles.md` | 上下文加载档位 |
 | `evolution-loop.md` | 自我进化环 |
 | `cross-machine-sync.md` | 跨机同步验证 |
