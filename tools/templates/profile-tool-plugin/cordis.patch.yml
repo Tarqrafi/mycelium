@@ -1,0 +1,4 @@
+- insert:
+    - id: example-tool
+      name: '@local/example-tool-plugin'
+      config: {}

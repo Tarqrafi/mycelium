@@ -22,7 +22,8 @@ ID：`shared-knowledge` · 版本与校验和见 `MANIFEST.json` · 维护者：
 | 设计 / 评审 | `principles.md` | `epistemics.md`、`discipline.md` |
 | 项目推进 | `process.md` | `lifecycle.md`、`relations.md` |
 | 同步 / 发布 | `environment.md` | `settings/cross-machine-sync.md`、`settings/evolution-loop.md` |
-| 自我 / 记忆 | `self.md` | `settings/external-memory.md` |
+| `tools/templates/README.md` | 写/复用工具模板时 |
+| `settings/external-memory.md` |
 | 历史 / 版本 | `VERSION` | 提交历史由 git 保存 |
 
 ## 1 文件职责与读取时机
