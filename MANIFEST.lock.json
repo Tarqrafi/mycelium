@@ -4,7 +4,7 @@
     {
       "path": "INDEX.md",
       "kind": "index",
-      "sha256": "5a8b411b048d5bb5273dd9f3c5b1c1c79d97a0a479f4f757bb4be79f6ad13cf9"
+      "sha256": "b64aaa434ca71815bd4379b489e3a6ccbe73c999ddbb21f022902da0cf0f2f0f"
     },
     {
       "path": "self.md",
@@ -155,6 +155,11 @@
       "path": "settings/message-model.md",
       "kind": "reference",
       "sha256": "1e5d0c9bee4061e79c397ba2e2090636499e34be53a9498da7068bd76f6a1dd7"
+    },
+    {
+      "path": "PUBLICATION.md",
+      "kind": "reference",
+      "sha256": "27278e12a004034d5dc582baa66dbe34eeb06344f1064fe6d3a01a304a63f27f"
     }
   ]
 }
