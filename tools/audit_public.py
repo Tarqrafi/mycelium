@@ -30,7 +30,7 @@ RISK_PATTERNS = [
 
 
 def git(path, *args):
-    return subprocess.run(["git", "-C", str(path), *args], capture_output=True, text=True).stdout.strip()
+    return subprocess.run(["git", "-C", str(path), *args], capture_output=True, text=True, encoding="utf-8", errors="replace").stdout.strip()
 
 
 def main():

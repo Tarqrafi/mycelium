@@ -4,12 +4,12 @@
     {
       "path": "INDEX.md",
       "kind": "index",
-      "sha256": "be4d8580afeacbc923dcbcfaae83596692f7af6ab46dcd6a1eccdc223c5aca3b"
+      "sha256": "8496bd67ffdd53f50b56313be3f4145ef1ae6734dfb96cf737fe52e81c5cb0c8"
     },
     {
       "path": "self.md",
       "kind": "facts",
-      "sha256": "75f5314e1a2b1c55a273fa99c359c78713496599f47304dae88883c4f797a5a0"
+      "sha256": "43c498e75294f3195d7cc5e8477ec9fc7cf912e1bd9b67f093f3d4b96b6c18db"
     },
     {
       "path": "relations.md",
@@ -24,27 +24,27 @@
     {
       "path": "lifecycle.md",
       "kind": "rules",
-      "sha256": "2123bab33e1fea8dc6f48570a442405018619bbc043ee9b8cad55630ea09230b"
+      "sha256": "f9d7addfd20ec3c7a9f392d8fc8b96b4aae197b02f25d84158da6b3d566b7720"
     },
     {
       "path": "settings/INDEX.md",
       "kind": "index",
-      "sha256": "02600c25914d9b7651806d93ac3224e13e5fb6b6a7d4e2a6e3a376c77eb856e7"
+      "sha256": "719814ece1238362f5d16eed898e270d54383fdcfb814180b24ca3aacc80ea8f"
     },
     {
       "path": "settings/ids.md",
       "kind": "reference",
-      "sha256": "484fee064744f7173f82521733e1d997f5052656aa48f484ee3ad073ba199e83"
+      "sha256": "5284f1a48f668cf0ef21d513ffb82d89c4460a9281265ca7a144adba70a5d864"
     },
     {
       "path": "settings/version.md",
       "kind": "reference",
-      "sha256": "5499b9c47f289a0e74a934ecf9e9e83917b6a31fee321db33431a61099599ed1"
+      "sha256": "9ced3b67dce2823864d76cc382ec22c71210de9bccd1ac9952ef40cebac4b5b3"
     },
     {
       "path": "settings/params.md",
       "kind": "reference",
-      "sha256": "9ec4fe0cccb5aebed56aa2f7ea40f5ee638bb1b5e0ee23551c9e42cd1a83ef0c"
+      "sha256": "b1ebd0c25a83906fc8aebb95dbdafaf29ae3b564d80ae67b8b7b210164f86893"
     },
     {
       "path": "culture/INDEX.md",
@@ -59,12 +59,12 @@
     {
       "path": "epistemics.md",
       "kind": "rules",
-      "sha256": "2c252681d6519d93278641cf983ee8d4a3592b10cb5b99174b96db15ae1a9d4c"
+      "sha256": "b2967f5bd4ac78ec8b9d647a0ec29019e4967d2fb2afdf74a0439c312f6a4e3e"
     },
     {
       "path": "principles.md",
       "kind": "rules",
-      "sha256": "a8925c4030d4c097f051aab193d7b1fed413b8540c9f3255a08dae684a05a5e9"
+      "sha256": "648318660426b0ea4740f04bad03f515b46d4119dc434fa52f89edf753733371"
     },
     {
       "path": "vcs.md",
@@ -74,7 +74,7 @@
     {
       "path": "environment.md",
       "kind": "facts",
-      "sha256": "2aadcc818ea4cfe1c273fcf913e09b3a07667570f22c091c867ceaddb97c1313"
+      "sha256": "dfe37d8659f2818d9e9bc6d451da8e5c5aa0b2a89dd3a9c06b8c767a4f9ce8cb"
     },
     {
       "path": "discipline.md",
@@ -84,12 +84,12 @@
     {
       "path": "settings/checks.md",
       "kind": "reference",
-      "sha256": "b9f4d315d8029eeed03c14a0b670071e96ff7126cfd453cf3e484b21e27b9644"
+      "sha256": "ad7001b51555972e92a3f46ec9a1999d43d411361000c2c2842c4022afefa6b9"
     },
     {
       "path": "settings/temp-lifecycle.md",
       "kind": "reference",
-      "sha256": "22430450894829db45fe23bdde64f3a9900e5346872ad1d92309915743adeeef"
+      "sha256": "ae3f5d3671af7d024e045858f435c49032e6c439866402ed79efbac265a9382d"
     },
     {
       "path": "settings/load-profiles.md",
@@ -99,7 +99,7 @@
     {
       "path": "settings/evolution-loop.md",
       "kind": "reference",
-      "sha256": "b3c294da2c79dfbb9b41f30a882fe1a5b4b9235ffd44c6d0e1c0d9e1a3dcaf3b"
+      "sha256": "84367de4db3c59976cac5b76b723a34f9687ffc7fa46caa70148100ccd8d2d3a"
     },
     {
       "path": "culture/aesthetics.md",
@@ -109,7 +109,7 @@
     {
       "path": "settings/cross-machine-sync.md",
       "kind": "reference",
-      "sha256": "a33850085b17fef6d8c9d9b45253ae201b53919b297b0b941a5d2180b251e3cc"
+      "sha256": "6526cf773d4e9b30fb961cba22b1fa28d5f4a10c966f8baf907c294e93120b3f"
     },
     {
       "path": "settings/external-memory.md",
@@ -127,11 +127,6 @@
       "sha256": "4984efc1842a48a0767d7cfb658ccb24d012ff07e3f3439d75e32c6e423424f8"
     },
     {
-      "path": "settings/impact-check.md",
-      "kind": "reference",
-      "sha256": "6de7f3497ff67438c1c86958c4494574be4b0fd871c92b28addedcbe6205372b"
-    },
-    {
       "path": "settings/importance.md",
       "kind": "reference",
       "sha256": "86e7b698a4f7b8e8c4efe14fdf8e34c750ed61a32bec4d5a70f2cf10ebf38d12"
@@ -145,11 +140,6 @@
       "path": "settings/estimation.md",
       "kind": "reference",
       "sha256": "a5d396b4f389547e21127662115f2da6a34b595bebc9eb24e3c1a7f64d1e9d5c"
-    },
-    {
-      "path": "settings/molting.md",
-      "kind": "reference",
-      "sha256": "29634a1110b6be197efe1210140a01b25facd605e2132b7d4499fb6e3291d5e7"
     }
   ]
 }

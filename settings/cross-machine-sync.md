@@ -65,6 +65,11 @@ git rev-parse HEAD
 | 换行 / BOM | 脚本保留原字节；`verify` 会查编码 |
 | 认证 | 凭据助手在沙箱跑不通；按 `E-13` 提权或写回带凭据 URL |
 | 输出 | 不打印 `git remote -v` 或带令牌 URL |
+| 子进程编码 | `subprocess` 用 `text=True` 时必须同时给 `encoding="utf-8", errors="replace"`；否则 Windows 按 GBK 解码中文输出、直接抛 `UnicodeDecodeError`（2026-12-12 已修 17 处） |
+| `node` 脚本 | 系统 PATH 通常无 `node`：用 `$env:DSH_NODE_EXECUTABLE` + `$env:ELECTRON_RUN_AS_NODE='1'`（实测 v24.21.0），或自装 node |
+| POSIX 管道 | 工具内不要用 `grep` / `python3` / `2>/dev/null`；改用 Python 计算（`tools/state_snapshot.py` 已改写） |
+| 本机日志布局 | `local/logs/<域>/log.jsonl`（dream、predict、params…）；旧的平铺 `local/dream-log.jsonl` 需迁移 |
+| 仅 macOS 的能力 | `textutil`（RTF 转换）等缺失时应降级跳过并提示，不崩（`tools/md_to_notes.py` 已改） |
 
 ## 5 任务与回执（双向关联）
 

@@ -14,7 +14,7 @@ PUBLIC = (ROOT / "tools" / "check_pr.py").exists()
 
 
 def run(name, args, optional=False):
-    r = subprocess.run([PY, *args], cwd=ROOT, capture_output=True, text=True)
+    r = subprocess.run([PY, *args], cwd=ROOT, capture_output=True, text=True, encoding="utf-8", errors="replace")
     out = (r.stdout or r.stderr).strip().splitlines()
     print(f"== {name} ==")
     print("\n".join(out[-4:]))

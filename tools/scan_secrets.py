@@ -20,7 +20,7 @@ PATTERNS = [
 
 def files(root: Path):
     try:
-        out = subprocess.run(["git", "-C", str(root), "ls-files"], capture_output=True, text=True, check=True).stdout
+        out = subprocess.run(["git", "-C", str(root), "ls-files"], capture_output=True, text=True, encoding="utf-8", errors="replace", check=True).stdout
         return [root / p for p in out.splitlines() if p]
     except Exception:
         return [p for p in root.rglob("*") if p.is_file() and ".git" not in p.parts]

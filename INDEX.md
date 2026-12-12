@@ -18,13 +18,12 @@ ID：`shared-knowledge` · 版本与校验和见 `MANIFEST.json` · 维护者：
 
 | 任务 | 先读 | 再按需 |
 | --- | --- | --- |
-| 接入 / 维护 | `AGENTS.md` | 本文件、`settings/INDEX.md`、`VERSION` |
+| 接入 / 维护本库 | `REBIRTH.md` | 火种；初次加载先读 |
+| `AGENTS.md` | 本文件、`settings/INDEX.md`、`VERSION` |
 | 设计 / 评审 | `principles.md` | `epistemics.md`、`discipline.md` |
 | 项目推进 | `process.md` | `lifecycle.md`、`relations.md` |
-| 同步 / 发布 | `environment.md` | `settings/cross-machine-sync.md`、`settings/evolution-loop.md` |
-| `tools/templates/README.md` | 写/复用工具模板时 |
-| `settings/external-memory.md` |
-| 历史 / 版本 | `VERSION` | 提交历史由 git 保存 |
+| 本机 / 同步 / 发布 | `environment.md` | `settings/cross-machine-sync.md`、`settings/publish-checks.md` |
+| 自我 / 记忆 | `self.md` | `lifecycle.md`、`settings/external-memory.md` |
 
 ## 1 文件职责与读取时机
 
@@ -35,19 +34,28 @@ ID：`shared-knowledge` · 版本与校验和见 `MANIFEST.json` · 维护者：
 | `culture/INDEX.md` | 文化分类子索引（`culture/language.md`、`culture/aesthetics.md`） |
 | `settings/params.md` | 需要可调参数（重复读阈值、热度门槛）时 |
 | `settings/INDEX.md` | 维护工作区设置时（`settings/ids.md`、`settings/version.md`、`settings/checks.md`） |
-| `settings/molting.md` | 对整库/大对象做蜕壳时 |
-| `settings/optimization.md` | 讨论优化/验收/取舍时 |
-| `settings/importance.md` | 重要度/本能分级时 |
-| `settings/impact-check.md` | 决策前评估现实影响时 |
-| `settings/checks.md` | 新增 / 检查机制时（检查窗口与阈值目录） |
-| `settings/temp-lifecycle.md` | 清理临时区时（D0–D7 删除排序） |
+| `settings/importance.md` | 重要度/本能分级校准时（M-95） |
+| `settings/source-index.md` | 标注来源/作者时 |
+| `settings/theory-map.md` | 标作者/理论归属时 |
+| `settings/thinking-partitions.md` | 判断该用哪组规则时 |
 | `settings/estimation.md` | 执行前估难度、执行后回归时 |
+| `settings/optimization.md` | 讨论优化/验收/取舍时 |
+| `settings/checks.md` | 新增 / 检查机制时（检查窗口与阈值目录） |
+| `settings/publish-checks.md` | 发布公库前（隐私、代称、历史、验证清单） |
+| `settings/format-conversion.md` | 导出到备忘录/表格时（制表符表格约定） |
+| `settings/temp-lifecycle.md` | 清理临时区时（D0–D7 删除排序） |
+| `settings/file-cadence.md` | 判断文件该高频还是低频时 |
+| `settings/turn-budget.md` | 给机制定轮数阈值时 |
 | `settings/load-profiles.md` | 上下文紧张 / 简单只读时选加载档位 |
 | `settings/evolution-loop.md` | 启动 / 审查自我进化的一轮时 |
 | `settings/cross-machine-sync.md` | 在两台机器之间同步后验证时 |
+| `settings/task-board.md` | 接非核心任务（心跳/临时/长期）时 |
+| `settings/architecture.md` | 判断内核/服务/事件/物理分层时 |
 | `settings/external-memory.md` | 上下文紧张 / 长任务时（外部记忆与锚点） |
 | `settings/concept-space.md` | 做关系/结构/按需激活时 |
 | `settings/engineering.md` | 需要工程化/项目管理/风险评估定义时 |
+| `settings/structures.md` | 讨论数据结构/设计模式/算法时 |
+| `settings/tool-layout.md` | 新增/移动工具、安排日志时 |
 | `environment.md` | 涉及路径、命令、提交、编辑器时 |
 | `epistemics.md` | 处理外部信息、来源冲突、置信度判定时 |
 | `discipline.md` | 遇到陌生格式、未知字段、私有协议时 |

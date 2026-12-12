@@ -39,10 +39,14 @@ def rel_posix(p: Path) -> str:
     return p.relative_to(SHARED).as_posix()
 
 
+def unmanaged(p):
+    rel = rel_posix(p)
+    return rel == "notes.md" or rel.startswith("decisions/")
+
 def check_coverage(manifest, verbose):
     """缺漏：文档在 MANIFEST 与磁盘之间不一致；INDEX 未列。"""
     out = []
-    disk = {rel_posix(p) for p in md_files() if not rel_posix(p).startswith("snippets/")}
+    disk = {rel_posix(p) for p in md_files() if not rel_posix(p).startswith("snippets/") and not unmanaged(p)}
     man = {d["path"] for d in manifest["docs"]}
     for p in sorted(man - disk):
         out.append(("缺漏", f"MANIFEST 有但磁盘缺: {p}"))
@@ -60,6 +64,8 @@ def check_duplicates():
     defs = defaultdict(list)
     pat = re.compile(r"^\|\s*`([A-Z]{1,2}-\d{2})`\s*\|")
     for p in md_files():
+        if unmanaged(p):
+            continue
         for line in p.read_text(encoding="utf-8").splitlines():
             m = pat.match(line)
             if m:
@@ -72,6 +78,8 @@ def check_criteria(verbose):
     out = []
     pat = re.compile(r"^\|\s*`([A-Z]{1,2}-\d{2})`\s*\|(.*)$")
     for p in md_files():
+        if unmanaged(p):
+            continue
         for line in p.read_text(encoding="utf-8").splitlines():
             m = pat.match(line)
             if not m:
@@ -86,8 +94,9 @@ def check_criteria(verbose):
 
 def check_orphans(verbose):
     """孤立：文档除 INDEX/MANIFEST/自身外无人引用。"""
-    docs = {p.name for p in md_files()}
-    texts = {p: p.read_text(encoding="utf-8") for p in md_files()}
+    files=[p for p in md_files() if not unmanaged(p)]
+    docs = {p.name for p in files}
+    texts = {p: p.read_text(encoding="utf-8") for p in files}
     out = []
     for name in sorted(docs):
         if name in ("INDEX.md", "MANIFEST.json", "MANIFEST.lock.json"):
@@ -252,7 +261,7 @@ def check_learning(verbose=False):
     tool = ROOT / "tools" / "learning_check.py"
     if not tool.exists():
         return []
-    r = subprocess.run([sys.executable, str(tool), "--strict"], capture_output=True, text=True)
+    r = subprocess.run([sys.executable, str(tool), "--strict"], capture_output=True, text=True, encoding="utf-8", errors="replace")
     if r.returncode != 0:
         if verbose:
             print(r.stdout.strip())
@@ -261,7 +270,7 @@ def check_learning(verbose=False):
 
 
 def check_tmp(verbose):
-    """M-90/M-91：tmp 文件须有标记；≥3 天提示确认任务完成后再清理。"""
+    """M-90/M-91：临时区只记存在，不要求标记；≥3 天提示确认后清理。"""
     import time
     tmp = ROOT / "tmp"
     if not tmp.exists():
@@ -272,15 +281,8 @@ def check_tmp(verbose):
         if not f.is_file() or any(part.startswith(".") for part in f.parts):
             continue
         rel = f.relative_to(ROOT)
-        try:
-            head = f.read_text(encoding="utf-8", errors="ignore")[:4096]
-        except Exception:
-            head = ""
-        has_task = bool(re.search(r"(?m)^task:\s*\S", head))
         age = (now - f.stat().st_mtime) / 86400
-        if not has_task:
-            out.append(("临时区", f"{rel} 无 task 标记；补标记或按 temp-lifecycle 处理"))
-        elif age >= 3:
+        if age >= 3:
             out.append(("临时区", f"{rel} 已 {age:.1f} 天；确认任务完成后再清理（≥300 轮同查）"))
     return out
 
