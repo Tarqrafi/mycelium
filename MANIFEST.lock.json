@@ -4,7 +4,7 @@
     {
       "path": "INDEX.md",
       "kind": "index",
-      "sha256": "108da3c9cd520713b6394b33fb3020f7621cfdb30b64a85277f72581bd557b24"
+      "sha256": "5a8b411b048d5bb5273dd9f3c5b1c1c79d97a0a479f4f757bb4be79f6ad13cf9"
     },
     {
       "path": "self.md",
@@ -29,7 +29,7 @@
     {
       "path": "settings/INDEX.md",
       "kind": "index",
-      "sha256": "d235d190b2faea0f03ed8bbf703d52a6121da0fb9fb1769c2c541ab2183cdb0f"
+      "sha256": "80aabd48b6506c5baae95d52b5fb497ae6ad29b53a2800163a3aecebc907e1a6"
     },
     {
       "path": "settings/ids.md",
@@ -150,6 +150,11 @@
       "path": "settings/tool-portability.md",
       "kind": "reference",
       "sha256": "b86e2385c995b69f679955abec5faedd65bd9c148fe7ae50f95effbeedad9006"
+    },
+    {
+      "path": "settings/message-model.md",
+      "kind": "reference",
+      "sha256": "1e5d0c9bee4061e79c397ba2e2090636499e34be53a9498da7068bd76f6a1dd7"
     }
   ]
 }

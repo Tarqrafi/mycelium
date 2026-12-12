@@ -34,6 +34,7 @@ ID：`shared-knowledge` · 版本与校验和见 `MANIFEST.json` · 维护者：
 | `settings/params.md` | 需要可调参数（重复读阈值、热度门槛）时 |
 | `settings/INDEX.md` | 维护工作区设置时（`settings/ids.md`、`settings/version.md`、`settings/checks.md`） |
 | `settings/importance.md` | 重要度/本能分级校准时（M-95） |
+| `settings/message-model.md` | 设计消息/数据/工具模板时 |
 | `settings/entry-format.md` | 写条目/吸收外部内容时 |
 | `settings/estimation.md` | 执行前估难度、执行后回归时 |
 | `settings/optimization.md` | 讨论优化/验收/取舍时 |

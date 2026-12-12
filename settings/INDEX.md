@@ -14,6 +14,7 @@ lang: zh
 | `ids.md` | ID 族前缀与所属文档 |
 | `version.md` | 版本号规则（架构.模块.功能.修改） |
 | `importance.md` | 重要度五轴三档（M-95） |
+| `message-model.md` | 信息/数据四层模型：必需/附加/增强/特殊 |
 | `entry-format.md` | 条目格式：来源/范围/污染/能力 |
 | `estimation.md` | 难度预估与回归 |
 | `optimization.md` | 优化概念、维度与验收 |
