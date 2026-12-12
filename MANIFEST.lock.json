@@ -4,7 +4,7 @@
     {
       "path": "INDEX.md",
       "kind": "index",
-      "sha256": "8496bd67ffdd53f50b56313be3f4145ef1ae6734dfb96cf737fe52e81c5cb0c8"
+      "sha256": "108da3c9cd520713b6394b33fb3020f7621cfdb30b64a85277f72581bd557b24"
     },
     {
       "path": "self.md",
@@ -29,7 +29,7 @@
     {
       "path": "settings/INDEX.md",
       "kind": "index",
-      "sha256": "719814ece1238362f5d16eed898e270d54383fdcfb814180b24ca3aacc80ea8f"
+      "sha256": "d235d190b2faea0f03ed8bbf703d52a6121da0fb9fb1769c2c541ab2183cdb0f"
     },
     {
       "path": "settings/ids.md",
@@ -109,7 +109,7 @@
     {
       "path": "settings/cross-machine-sync.md",
       "kind": "reference",
-      "sha256": "6526cf773d4e9b30fb961cba22b1fa28d5f4a10c966f8baf907c294e93120b3f"
+      "sha256": "25f7e61c7edd5b1952fceddc622be2105a00dc82f1a9b8600295f7d3c6e79aaf"
     },
     {
       "path": "settings/external-memory.md",
@@ -139,7 +139,17 @@
     {
       "path": "settings/estimation.md",
       "kind": "reference",
-      "sha256": "a5d396b4f389547e21127662115f2da6a34b595bebc9eb24e3c1a7f64d1e9d5c"
+      "sha256": "facebed738b73390ca0d9296de7c595a7136fdaa84b865cb82aafcb92cbd6139"
+    },
+    {
+      "path": "settings/entry-format.md",
+      "kind": "reference",
+      "sha256": "8001071f35d18d1f8925018fa4341b93ec954f29b20bcd5d293ada839404a34f"
+    },
+    {
+      "path": "settings/tool-portability.md",
+      "kind": "reference",
+      "sha256": "b86e2385c995b69f679955abec5faedd65bd9c148fe7ae50f95effbeedad9006"
     }
   ]
 }

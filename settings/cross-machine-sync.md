@@ -180,3 +180,7 @@ python3 tools/sync_plan.py --repo mirror/mycelium \
 ```
 
 只输出批次计划，不 fetch、不 merge；执行仍按 `E-28`。
+
+## 拉取后
+
+先看 `share/INDEX.md`：其中的 provisional 条目是另一台机器/会话留下的待裁决信息；按 `entry-format` 的 source/scope/taint/capability 处理，不自动合并成规则。

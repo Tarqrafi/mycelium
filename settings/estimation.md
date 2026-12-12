@@ -2,7 +2,7 @@
 doc: estimation
 rev: 1
 updated: 2026-12-10
-applies_to: []
+applies_to: [M-102, M-100]
 lang: zh
 ---
 # 难度预估与回归

@@ -14,16 +14,12 @@ lang: zh
 | `ids.md` | ID 族前缀与所属文档 |
 | `version.md` | 版本号规则（架构.模块.功能.修改） |
 | `importance.md` | 重要度五轴三档（M-95） |
-| `source-index.md` | 来源与作者标记 |
-| `theory-map.md` | 理论归属与作者 |
-| `thinking-partitions.md` | 思维分区与规则路由 |
+| `entry-format.md` | 条目格式：来源/范围/污染/能力 |
 | `estimation.md` | 难度预估与回归 |
 | `optimization.md` | 优化概念、维度与验收 |
+| `tool-portability.md` | 工具跨平台：UTF-8/无 POSIX 管道/能力降级 |
 | `checks.md` | 自检目录（检查窗口、阈值、实现） |
-| `publish-checks.md` | 公库发布前检查清单（私有，不发布） |
-| `format-conversion.md` | Markdown → 备忘录/表格的导出约定（私有） |
 | `temp-lifecycle.md` | 临时信息删除排序 D0–D7 与清理流程（私有） |
-| `file-cadence.md` | 高/中/低频文件分层与拆分候选（私有） |
 
 - 同名文件在各自路径下承担**相同职责**：`INDEX.md` 一律是索引、`AGENTS.md` 一律是入口。
 

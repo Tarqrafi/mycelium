@@ -38,8 +38,7 @@
     "tools/audit_public.py",
     "tools/probgraph.py",
     "settings/optimization.md",
-    "settings/importance.md",
-    "settings/impact-check.md"
+    "settings/importance.md"
   ],
   "precedence": {
     "MUST": "shared-overrides-project",
