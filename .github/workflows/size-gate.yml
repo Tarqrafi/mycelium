@@ -1,0 +1,36 @@
+name: release-size-gate
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  size:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Check changed files and lines
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [ "${{ github.event_name }}" = "pull_request" ]; then
+            BASE="${{ github.event.pull_request.base.sha }}"
+            HEAD="${{ github.event.pull_request.head.sha }}"
+          else
+            BASE="$(git rev-parse HEAD~1)"
+            HEAD="$(git rev-parse HEAD)"
+          fi
+          git diff --numstat "$BASE...$HEAD" > /tmp/diff.txt || git diff --numstat "$BASE" "$HEAD" > /tmp/diff.txt
+          FILES=$(wc -l < /tmp/diff.txt | tr -d ' ')
+          LINES=$(awk -F'\t' '{a+=$1; d+=$2} END {print a+d+0}' /tmp/diff.txt)
+          echo "files=$FILES lines=$LINES"
+          if [ "$FILES" -gt 10 ]; then echo "::error::too many files: $FILES > 10"; exit 1; fi
+          if [ "$LINES" -gt 300 ]; then echo "::error::too many changed lines: $LINES > 300"; exit 1; fi
+          echo "release size ok"
